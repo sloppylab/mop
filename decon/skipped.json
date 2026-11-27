@@ -1,0 +1,2443 @@
+[
+ {
+  "bench": "Aider polyglot",
+  "registry_id": 2,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "APEX-Agents",
+  "registry_id": 5,
+  "headline": 0,
+  "n_eval_results": 19,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "ARC-AGI-2",
+  "registry_id": 6,
+  "headline": 0,
+  "n_eval_results": 51,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "ARC-AGI",
+  "registry_id": 7,
+  "headline": 0,
+  "n_eval_results": 54,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "ARC AI2",
+  "registry_id": 8,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "blueprint bench 2",
+  "registry_id": 11,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Chess Puzzles",
+  "registry_id": 15,
+  "headline": 0,
+  "n_eval_results": 22,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "DTBench",
+  "registry_id": 24,
+  "headline": 0,
+  "n_eval_results": 16,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "EBR-bench",
+  "registry_id": 25,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "ExploitBench",
+  "registry_id": 27,
+  "headline": 0,
+  "n_eval_results": 9,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "FrontierCode",
+  "registry_id": 30,
+  "headline": 0,
+  "n_eval_results": 11,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "FrontierMath-2025-02-28-Private",
+  "registry_id": 31,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "frontiermath erdos",
+  "registry_id": 32,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "FrontierMath-Tier-4-2025-07-01-Private",
+  "registry_id": 33,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "FrontierMath-Tier-4-v2-Private",
+  "registry_id": 34,
+  "headline": 0,
+  "n_eval_results": 12,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "FrontierMath-Tiers-1-3-v2-Private",
+  "registry_id": 35,
+  "headline": 0,
+  "n_eval_results": 20,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "FrontierSWE",
+  "registry_id": 36,
+  "headline": 0,
+  "n_eval_results": 13,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Furniture Assembly",
+  "registry_id": 37,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "gbaeval",
+  "registry_id": 38,
+  "headline": 0,
+  "n_eval_results": 7,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "GPQA diamond",
+  "registry_id": 42,
+  "headline": 0,
+  "n_eval_results": 96,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "lech mazur writing",
+  "registry_id": 48,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "LMCA",
+  "registry_id": 50,
+  "headline": 0,
+  "n_eval_results": 16,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MATH level 5",
+  "registry_id": 51,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "METR Time Horizons",
+  "registry_id": 52,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MirrorCode",
+  "registry_id": 54,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Mystery Game Puzzles",
+  "registry_id": 56,
+  "headline": 0,
+  "n_eval_results": 19,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "OSWorld 2.0",
+  "registry_id": 59,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "OTIS Mock AIME 2024-2025",
+  "registry_id": 60,
+  "headline": 0,
+  "n_eval_results": 28,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "PostTrainBench",
+  "registry_id": 62,
+  "headline": 0,
+  "n_eval_results": 11,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "ProofBench",
+  "registry_id": 63,
+  "headline": 0,
+  "n_eval_results": 15,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Remote Labor Index",
+  "registry_id": 64,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Surface Evolver Bench",
+  "registry_id": 74,
+  "headline": 0,
+  "n_eval_results": 10,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "vending bench 2",
+  "registry_id": 79,
+  "headline": 0,
+  "n_eval_results": 9,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "video mme",
+  "registry_id": 80,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "webdev arena",
+  "registry_id": 82,
+  "headline": 0,
+  "n_eval_results": 19,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "WeirdML",
+  "registry_id": 83,
+  "headline": 0,
+  "n_eval_results": 18,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "WeirdML v3",
+  "registry_id": 84,
+  "headline": 0,
+  "n_eval_results": 5,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Epoch Capabilities Index",
+  "registry_id": 86,
+  "headline": 0,
+  "n_eval_results": 24,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "LMArena text",
+  "registry_id": 87,
+  "headline": 0,
+  "n_eval_results": 658,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "LMArena webdev",
+  "registry_id": 88,
+  "headline": 0,
+  "n_eval_results": 116,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "LMArena agent",
+  "registry_id": 89,
+  "headline": 0,
+  "n_eval_results": 19,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "LMArena vision",
+  "registry_id": 90,
+  "headline": 0,
+  "n_eval_results": 73,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "LMArena document",
+  "registry_id": 91,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "LMArena search",
+  "registry_id": 92,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "AA Intelligence Index",
+  "registry_id": 138,
+  "headline": 0,
+  "n_eval_results": 42,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "AA-Omniscience Index",
+  "registry_id": 139,
+  "headline": 0,
+  "n_eval_results": 46,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "aa 3d",
+  "registry_id": 140,
+  "headline": 0,
+  "n_eval_results": 10,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "aa analyst agent",
+  "registry_id": 141,
+  "headline": 0,
+  "n_eval_results": 10,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "aa briefcase",
+  "registry_id": 142,
+  "headline": 0,
+  "n_eval_results": 48,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "AA-LCR",
+  "registry_id": 145,
+  "headline": 0,
+  "n_eval_results": 50,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "automationbench aa",
+  "registry_id": 146,
+  "headline": 0,
+  "n_eval_results": 49,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "code2video aa",
+  "registry_id": 147,
+  "headline": 0,
+  "n_eval_results": 10,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CritPt",
+  "registry_id": 148,
+  "headline": 0,
+  "n_eval_results": 86,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "critpt v2 hard",
+  "registry_id": 149,
+  "headline": 0,
+  "n_eval_results": 42,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "enterprise ops gym aa",
+  "registry_id": 150,
+  "headline": 0,
+  "n_eval_results": 10,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "FrontierCode 2.0",
+  "registry_id": 152,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "frontierphysics",
+  "registry_id": 153,
+  "headline": 0,
+  "n_eval_results": 9,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "gdpval aa normalized",
+  "registry_id": 154,
+  "headline": 0,
+  "n_eval_results": 46,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "harvey lab aa",
+  "registry_id": 155,
+  "headline": 0,
+  "n_eval_results": 16,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "healthbench professional",
+  "registry_id": 157,
+  "headline": 0,
+  "n_eval_results": 9,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "HLE Diamond",
+  "registry_id": 158,
+  "headline": 0,
+  "n_eval_results": 57,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "IFBench",
+  "registry_id": 159,
+  "headline": 0,
+  "n_eval_results": 9,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "itbench aa",
+  "registry_id": 160,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "mka",
+  "registry_id": 162,
+  "headline": 0,
+  "n_eval_results": 7,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "mlcr aa",
+  "registry_id": 163,
+  "headline": 0,
+  "n_eval_results": 33,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MMMU-Pro",
+  "registry_id": 164,
+  "headline": 0,
+  "n_eval_results": 24,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "AA-Omniscience Accuracy",
+  "registry_id": 165,
+  "headline": 0,
+  "n_eval_results": 44,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "AA-Omniscience Non-Hallucination",
+  "registry_id": 166,
+  "headline": 0,
+  "n_eval_results": 44,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "tau2-bench",
+  "registry_id": 168,
+  "headline": 0,
+  "n_eval_results": 8,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "tau3 banking",
+  "registry_id": 169,
+  "headline": 0,
+  "n_eval_results": 19,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Terminal-Bench v4.1",
+  "registry_id": 171,
+  "headline": 0,
+  "n_eval_results": 58,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Terminal-Bench Hard",
+  "registry_id": 172,
+  "headline": 0,
+  "n_eval_results": 8,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "vials aa",
+  "registry_id": 173,
+  "headline": 0,
+  "n_eval_results": 8,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "BrowseComp",
+  "registry_id": 174,
+  "headline": 0,
+  "n_eval_results": 15,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CodeForces",
+  "registry_id": 175,
+  "headline": 0,
+  "n_eval_results": 9,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CorpusQA 1M",
+  "registry_id": 176,
+  "headline": 0,
+  "n_eval_results": 6,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CSimpleQA",
+  "registry_id": 177,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "IMO-AnswerBench",
+  "registry_id": 178,
+  "headline": 0,
+  "n_eval_results": 9,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MathArena Apex",
+  "registry_id": 179,
+  "headline": 0,
+  "n_eval_results": 11,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MCP Atlas",
+  "registry_id": 180,
+  "headline": 0,
+  "n_eval_results": 21,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MRCR 1M",
+  "registry_id": 181,
+  "headline": 0,
+  "n_eval_results": 6,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "DSBench-FullStack",
+  "registry_id": 186,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "DSBench-Hard",
+  "registry_id": 187,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "NL2Repo",
+  "registry_id": 188,
+  "headline": 0,
+  "n_eval_results": 18,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "FrontierCode 1.1",
+  "registry_id": 189,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Chartography",
+  "registry_id": 191,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "DeepSWE v1.1",
+  "registry_id": 192,
+  "headline": 0,
+  "n_eval_results": 13,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "ExploitGym",
+  "registry_id": 193,
+  "headline": 0,
+  "n_eval_results": 5,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Program Bench",
+  "registry_id": 194,
+  "headline": 0,
+  "n_eval_results": 22,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Ramp SWE-Bench v2",
+  "registry_id": 197,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Ramp SWE-Bench v2 (Bash)",
+  "registry_id": 198,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CharXiv-R",
+  "registry_id": 199,
+  "headline": 0,
+  "n_eval_results": 11,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "GDPval-AA",
+  "registry_id": 200,
+  "headline": 0,
+  "n_eval_results": 8,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "VoiceBench Avg",
+  "registry_id": 203,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "AA-Briefcase v1.1",
+  "registry_id": 204,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Apex",
+  "registry_id": 205,
+  "headline": 0,
+  "n_eval_results": 5,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Artificial Analysis",
+  "registry_id": 206,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "GDPval-AA 2.1",
+  "registry_id": 208,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "LongBench v2",
+  "registry_id": 210,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MRCR v2 (8-needle)",
+  "registry_id": 211,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MuirBench",
+  "registry_id": 212,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "OmniDocBench",
+  "registry_id": 213,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vals Index",
+  "registry_id": 215,
+  "headline": 0,
+  "n_eval_results": 13,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vibe Code Bench",
+  "registry_id": 216,
+  "headline": 0,
+  "n_eval_results": 12,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MATH-500",
+  "registry_id": 218,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MMMLU",
+  "registry_id": 219,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Multi-IF",
+  "registry_id": 220,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Aider-Polyglot Edit",
+  "registry_id": 221,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "C-Eval",
+  "registry_id": 223,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CLUEWSC",
+  "registry_id": 224,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CNMO 2024",
+  "registry_id": 225,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "FRAMES",
+  "registry_id": 227,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "HumanEval-Mul",
+  "registry_id": 228,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MMLU-Redux",
+  "registry_id": 229,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "BIG-Bench Extra Hard",
+  "registry_id": 230,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CoVoST2",
+  "registry_id": 231,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "FLEURS",
+  "registry_id": 232,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "LiveCodeBench v6",
+  "registry_id": 233,
+  "headline": 0,
+  "n_eval_results": 8,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MathVision",
+  "registry_id": 234,
+  "headline": 0,
+  "n_eval_results": 6,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MedXpertQA",
+  "registry_id": 235,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "OmniDocBench 1.5",
+  "registry_id": 236,
+  "headline": 0,
+  "n_eval_results": 5,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "t2-bench",
+  "registry_id": 237,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Finance Agent v2",
+  "registry_id": 238,
+  "headline": 0,
+  "n_eval_results": 20,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "HMMT 2025",
+  "registry_id": 239,
+  "headline": 0,
+  "n_eval_results": 6,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "TAU3-Bench",
+  "registry_id": 240,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SWE-Marathon",
+  "registry_id": 241,
+  "headline": 0,
+  "n_eval_results": 6,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MMVU",
+  "registry_id": 242,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MVBench",
+  "registry_id": 243,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "OfficeQA Pro",
+  "registry_id": 244,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "AutomationBench v1.0.6",
+  "registry_id": 245,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "OSWorld 2.1 (partial)",
+  "registry_id": 246,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MCP-Mark",
+  "registry_id": 247,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "OJBench",
+  "registry_id": 248,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "OSWorld-Verified",
+  "registry_id": 249,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "V*",
+  "registry_id": 250,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "WideSearch",
+  "registry_id": 251,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Kimi Claw 24/7 Bench",
+  "registry_id": 252,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Kimi Code Bench v2",
+  "registry_id": 253,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MLS-Bench Lite",
+  "registry_id": 254,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "DECK-Bench",
+  "registry_id": 255,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "LifeSci Diamond (2026-11)",
+  "registry_id": 257,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MMMU-Pro (with tools)",
+  "registry_id": 258,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SpreadsheetBench 2",
+  "registry_id": 259,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "WorldVQA",
+  "registry_id": 260,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "BenchCAD",
+  "registry_id": 261,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "BenchCAD (with Python tool)",
+  "registry_id": 262,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "BioMysteryBench",
+  "registry_id": 263,
+  "headline": 0,
+  "n_eval_results": 6,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Harvey's Legal Agent Benchmark",
+  "registry_id": 264,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Terminal-Bench-Science 0.1",
+  "registry_id": 265,
+  "headline": 0,
+  "n_eval_results": 7,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MLE-Bench Lite",
+  "registry_id": 266,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MM-ClawBench",
+  "registry_id": 267,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Multi-SWE-Bench",
+  "registry_id": 268,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "VIBE-Pro",
+  "registry_id": 269,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "DRACO",
+  "registry_id": 271,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "GDPval-Rubrics",
+  "registry_id": 272,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "IMO 2025",
+  "registry_id": 273,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "KernelBench Hard",
+  "registry_id": 274,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "LiveSQLBench",
+  "registry_id": 275,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "LOCA-Bench (256k)",
+  "registry_id": 276,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SpreadSheetBench-v1",
+  "registry_id": 278,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SVG-Bench",
+  "registry_id": 279,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SWE Atlas - Codebase QnA",
+  "registry_id": 280,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SWE Atlas - Test Writing",
+  "registry_id": 281,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SWE-fficiency",
+  "registry_id": 282,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "USAMO 2026",
+  "registry_id": 283,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "VIBE-V2",
+  "registry_id": 284,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "VideoMMMU",
+  "registry_id": 285,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Beam 128K",
+  "registry_id": 286,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CI Memories Coverage",
+  "registry_id": 287,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CI Memories Violation Rate",
+  "registry_id": 288,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MMLU-ProX",
+  "registry_id": 290,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "PinchBench",
+  "registry_id": 291,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Siren AgentDojo Attack Success Rate",
+  "registry_id": 292,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Siren AgentDojo Utility",
+  "registry_id": 293,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SkillsBench",
+  "registry_id": 294,
+  "headline": 0,
+  "n_eval_results": 14,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Tau2 Airline",
+  "registry_id": 295,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Tau2 Retail",
+  "registry_id": 296,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Tau2 Telecom",
+  "registry_id": 297,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "WildClawBench",
+  "registry_id": 298,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Arena-Hard v2",
+  "registry_id": 299,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Bird-SQL (dev)",
+  "registry_id": 300,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "RULER",
+  "registry_id": 302,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "WMT24++",
+  "registry_id": 303,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "OmniScience",
+  "registry_id": 305,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "ProfBench",
+  "registry_id": 306,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "AndroidWorld",
+  "registry_id": 307,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CC-OCR",
+  "registry_id": 308,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CountBench",
+  "registry_id": 309,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "DynaMath",
+  "registry_id": 310,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "EmbSpatialBench",
+  "registry_id": 311,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "ERQA",
+  "registry_id": 312,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "HMMT25",
+  "registry_id": 313,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MathVista-Mini",
+  "registry_id": 314,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MLVU",
+  "registry_id": 315,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MMBench-V1.1",
+  "registry_id": 316,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MMStar",
+  "registry_id": 318,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "OCRBench",
+  "registry_id": 319,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "QwenWebBench",
+  "registry_id": 320,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "RealWorldQA",
+  "registry_id": 321,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "RefCOCO-avg",
+  "registry_id": 322,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "RefSpatialBench",
+  "registry_id": 323,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SimpleVQA",
+  "registry_id": 324,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SuperGPQA",
+  "registry_id": 325,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "VideoMME w sub.",
+  "registry_id": 326,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "VLMsAreBlind",
+  "registry_id": 327,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "AI2D",
+  "registry_id": 329,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "DeepPlanning",
+  "registry_id": 330,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Hallusion Bench",
+  "registry_id": 331,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "LVBench",
+  "registry_id": 332,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "ODinW",
+  "registry_id": 333,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "VideoMME w/o sub.",
+  "registry_id": 334,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "VITA-Bench",
+  "registry_id": 335,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "ZEROBench-Sub",
+  "registry_id": 336,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "ClawEval-MM",
+  "registry_id": 337,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CoWorkBench",
+  "registry_id": 338,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "QwenSWEBench",
+  "registry_id": 339,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SWE-MM",
+  "registry_id": 341,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vision2Web",
+  "registry_id": 342,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "WebArena-Verified",
+  "registry_id": 343,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "ARC-AGI-3",
+  "registry_id": 345,
+  "headline": 0,
+  "n_eval_results": 16,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MathArena Apex Shortlist",
+  "registry_id": 350,
+  "headline": 0,
+  "n_eval_results": 6,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MathArena Final-Answer Comps",
+  "registry_id": 353,
+  "headline": 0,
+  "n_eval_results": 6,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MathArena ArXivMath",
+  "registry_id": 354,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MathArena Visual Math",
+  "registry_id": 355,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MathArena SmallMath",
+  "registry_id": 356,
+  "headline": 0,
+  "n_eval_results": 9,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "HiL-Bench",
+  "registry_id": 359,
+  "headline": 0,
+  "n_eval_results": 12,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SWE-bench Pro vpublic-v2",
+  "registry_id": 360,
+  "headline": 0,
+  "n_eval_results": 6,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "AudioMultiChallenge",
+  "registry_id": 362,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SWE Atlas - Refactoring",
+  "registry_id": 372,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Access to Justice Benchmark",
+  "registry_id": 373,
+  "headline": 0,
+  "n_eval_results": 7,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Code Migration v1.1",
+  "registry_id": 374,
+  "headline": 0,
+  "n_eval_results": 12,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CyberBench v1.1",
+  "registry_id": 375,
+  "headline": 0,
+  "n_eval_results": 10,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "EMB v1.1",
+  "registry_id": 376,
+  "headline": 0,
+  "n_eval_results": 18,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Finance Agent v2.1",
+  "registry_id": 377,
+  "headline": 0,
+  "n_eval_results": 18,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vals Finance Index",
+  "registry_id": 378,
+  "headline": 0,
+  "n_eval_results": 12,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Immigration",
+  "registry_id": 379,
+  "headline": 0,
+  "n_eval_results": 5,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vals Inference Provider Index",
+  "registry_id": 380,
+  "headline": 0,
+  "n_eval_results": 9,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "IOI v2",
+  "registry_id": 381,
+  "headline": 0,
+  "n_eval_results": 9,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Time Horizon Index: KSP",
+  "registry_id": 382,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Harvey's Legal Agent Benchmark v1.1",
+  "registry_id": 383,
+  "headline": 0,
+  "n_eval_results": 14,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vals Legal Index",
+  "registry_id": 385,
+  "headline": 0,
+  "n_eval_results": 10,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Legal Research Bench",
+  "registry_id": 386,
+  "headline": 0,
+  "n_eval_results": 25,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MedCode",
+  "registry_id": 387,
+  "headline": 0,
+  "n_eval_results": 14,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MedScribe",
+  "registry_id": 388,
+  "headline": 0,
+  "n_eval_results": 15,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MysteryMechanism",
+  "registry_id": 389,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Robo-bench",
+  "registry_id": 390,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SAGE v1.1",
+  "registry_id": 391,
+  "headline": 0,
+  "n_eval_results": 5,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vals Science Index",
+  "registry_id": 392,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Public Benefits Bench v1.1",
+  "registry_id": 393,
+  "headline": 0,
+  "n_eval_results": 8,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SRE Bench",
+  "registry_id": 394,
+  "headline": 0,
+  "n_eval_results": 8,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Tax Agent Bench",
+  "registry_id": 395,
+  "headline": 0,
+  "n_eval_results": 23,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vals Router Index",
+  "registry_id": 396,
+  "headline": 0,
+  "n_eval_results": 6,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vibe Code Bench 1-100 v1.1",
+  "registry_id": 397,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Code Migration v1",
+  "registry_id": 398,
+  "headline": 0,
+  "n_eval_results": 16,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "CyberBench v1",
+  "registry_id": 399,
+  "headline": 0,
+  "n_eval_results": 10,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "EMB v1",
+  "registry_id": 400,
+  "headline": 0,
+  "n_eval_results": 14,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Finance Agent v1.1",
+  "registry_id": 401,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "IOI v1",
+  "registry_id": 402,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Harvey's Legal Agent Benchmark v1",
+  "registry_id": 403,
+  "headline": 0,
+  "n_eval_results": 15,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SAGE v1",
+  "registry_id": 404,
+  "headline": 0,
+  "n_eval_results": 7,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Public Benefits Bench v1",
+  "registry_id": 405,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vals Index v2.1",
+  "registry_id": 406,
+  "headline": 0,
+  "n_eval_results": 10,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vals Index v2",
+  "registry_id": 407,
+  "headline": 0,
+  "n_eval_results": 13,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vals Index v1.2",
+  "registry_id": 408,
+  "headline": 0,
+  "n_eval_results": 9,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vals Index v1.1",
+  "registry_id": 409,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vals Index v1",
+  "registry_id": 410,
+  "headline": 0,
+  "n_eval_results": 5,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vibe Code Bench 1-100 v1",
+  "registry_id": 411,
+  "headline": 0,
+  "n_eval_results": 7,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Vibe Code Bench v1.1",
+  "registry_id": 412,
+  "headline": 0,
+  "n_eval_results": 27,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SWE-bench/SWE-bench_Verified",
+  "registry_id": 413,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SWE-bench/SWE-bench_Multilingual",
+  "registry_id": 414,
+  "headline": 0,
+  "n_eval_results": 11,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SWE-bench/SWE-bench_Multimodal",
+  "registry_id": 415,
+  "headline": 0,
+  "n_eval_results": 5,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "frontiercode",
+  "registry_id": 416,
+  "headline": 0,
+  "n_eval_results": 32,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "frontiercode 2 0",
+  "registry_id": 417,
+  "headline": 0,
+  "n_eval_results": 42,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "swe bench verified",
+  "registry_id": 423,
+  "headline": 0,
+  "n_eval_results": 14,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "ProgramBench",
+  "registry_id": 427,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "NL2Repo-Bench",
+  "registry_id": 428,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Agent's Last Exam",
+  "registry_id": 429,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Apex Bench v1.1",
+  "registry_id": 434,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Terminal Bench v2.1",
+  "registry_id": 435,
+  "headline": 0,
+  "n_eval_results": 5,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Toolathlon-Verified",
+  "registry_id": 436,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Agents' Last Exam",
+  "registry_id": 437,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "DSBench-FullStack \u2020",
+  "registry_id": 438,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "DSBench-Hard \u2020",
+  "registry_id": 439,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MMLU-Pro",
+  "registry_id": 440,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SimpleQA-Verified",
+  "registry_id": 441,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Chinese-SimpleQA",
+  "registry_id": 442,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "HMMT 2026 Feb",
+  "registry_id": 443,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "IMOAnswerBench",
+  "registry_id": 444,
+  "headline": 0,
+  "n_eval_results": 4,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Apex Shortlist",
+  "registry_id": 445,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Terminal Bench v2.0",
+  "registry_id": 446,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SWE Verified",
+  "registry_id": 447,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SWE Pro",
+  "registry_id": 448,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "SWE Multilingual",
+  "registry_id": 449,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MCPAtlas",
+  "registry_id": 450,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Toolathlon",
+  "registry_id": 451,
+  "headline": 0,
+  "n_eval_results": 3,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "AutomationBench Public",
+  "registry_id": 452,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Terminal Bench v3.0",
+  "registry_id": 453,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Toolathlon Verified",
+  "registry_id": 454,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "GDPval-AA v2",
+  "registry_id": 455,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "HMMT Nov. 2025",
+  "registry_id": 456,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "HMMT Feb. 2026",
+  "registry_id": 457,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "GPQA-Diamond",
+  "registry_id": 458,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MCP-Atlas",
+  "registry_id": 459,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Tool-Decathlon",
+  "registry_id": 460,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MCPAtlas Public",
+  "registry_id": 461,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "MBCT",
+  "registry_id": 462,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "HPCT",
+  "registry_id": 463,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "VCT",
+  "registry_id": 464,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "AIME2026",
+  "registry_id": 467,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "AA.LCR",
+  "registry_id": 468,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Claw-Eval",
+  "registry_id": 469,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "DeepresearchBII",
+  "registry_id": 470,
+  "headline": 0,
+  "n_eval_results": 1,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Humanity's Last Exam (w/ tools)",
+  "registry_id": 471,
+  "headline": 0,
+  "n_eval_results": 6,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "Chartography (w/ tools)",
+  "registry_id": 472,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "BabyVision (w/ tools)",
+  "registry_id": 473,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "ZeroBench-main (w/ tools)",
+  "registry_id": 474,
+  "headline": 0,
+  "n_eval_results": 2,
+  "reason": "no public HF dataset link in registry"
+ },
+ {
+  "bench": "livecodebench",
+  "repo": "livecodebench/code_generation_lite",
+  "reason": "deferred: size (file >30MB, slow network)"
+ },
+ {
+  "bench": "manishs_ale_bench",
+  "repo": "manishs/ALE-Bench",
+  "reason": "no readable data files"
+ },
+ {
+  "bench": "ciawevy_geobench",
+  "repo": "CIawevy/GeoBench",
+  "reason": "deferred: size (file >30MB, slow network)"
+ },
+ {
+  "bench": "openai_mmmlu",
+  "repo": "openai/MMMLU",
+  "reason": "not an eval set (train-style corpus, 393176 rows)"
+ },
+ {
+  "bench": "ybisk_piqa",
+  "repo": "ybisk/piqa",
+  "reason": "no readable data files"
+ },
+ {
+  "bench": "datacurve_deep_swe",
+  "repo": "datacurve/deep-swe",
+  "reason": "gated (needs HF token)"
+ },
+ {
+  "bench": "cais_hle",
+  "repo": "cais/hle",
+  "reason": "gated (needs HF token)"
+ },
+ {
+  "bench": "cais_hle_rolling",
+  "repo": "cais/hle-rolling",
+  "reason": "gated (needs HF token)"
+ },
+ {
+  "bench": "llamaindex_parsebench",
+  "repo": "llamaindex/ParseBench",
+  "reason": "not an eval set (train-style corpus, 169011 rows)"
+ },
+ {
+  "bench": "facebook_multiloko",
+  "repo": "facebook/multiloko",
+  "reason": "gated (needs HF token)"
+ },
+ {
+  "bench": "facebook_mmi",
+  "repo": "facebook/mmi",
+  "reason": "gated (needs HF token)"
+ },
+ {
+  "bench": "hkust_nlp_toolathlon",
+  "repo": "hkust-nlp/Toolathlon",
+  "reason": "gated (needs HF token)"
+ },
+ {
+  "bench": "google_physical_engineerings_last_exam",
+  "repo": "google/physical-engineerings-last-exam",
+  "reason": "gated (needs HF token)"
+ },
+ {
+  "bench": "collinear_ai_cwe_bench",
+  "repo": "collinear-ai/cwe-bench",
+  "reason": "gated (needs HF token)"
+ },
+ {
+  "bench": "mmmu_mmmu_pro",
+  "repo": "MMMU/MMMU_Pro",
+  "reason": "deferred: size (file >30MB, slow network)"
+ },
+ {
+  "bench": "mercor_apex_agents",
+  "repo": "mercor/apex-agents",
+  "reason": "gated (needs HF token)"
+ },
+ {
+  "bench": "collinear_ai_yc_bench",
+  "repo": "collinear-ai/yc-bench",
+  "reason": "gated (needs HF token)"
+ },
+ {
+  "bench": "artpark_iisc_vaani_benchmark_v1_0",
+  "repo": "ARTPARK-IISc/Vaani-Benchmark-V1.0",
+  "reason": "gated (needs HF token)"
+ },
+ {
+  "bench": "paddlepaddle_real5_omnidocbench",
+  "repo": "PaddlePaddle/Real5-OmniDocBench",
+  "reason": "no readable data files"
+ },
+ {
+  "bench": "xantheocracy_scicode_mirror",
+  "repo": "xantheocracy/scicode-mirror",
+  "reason": "no readable data files"
+ },
+ {
+  "bench": "jonathan_roberts1_zerobench",
+  "repo": "jonathan-roberts1/zerobench",
+  "reason": "gated (needs HF token)"
+ },
+ {
+  "bench": "moonshotai_perceptionbench",
+  "repo": "moonshotai/PerceptionBench",
+  "reason": "deferred: size (file >30MB, slow network)"
+ },
+ {
+  "bench": "scaleai_distressbench",
+  "repo": "ScaleAI/DistressBench",
+  "reason": "gated (needs HF token)"
+ },
+ {
+  "bench": "scaleai_drugdiscoverybench",
+  "repo": "ScaleAI/DrugDiscoveryBench",
+  "reason": "gated (needs HF token)"
+ },
+ {
+  "bench": "nguha_legalbench",
+  "repo": "nguha/legalbench",
+  "reason": "not an eval set (train-style corpus, 90894 rows)"
+ },
+ {
+  "bench": "anthropic_claude_protein_binder_design",
+  "repo": "Anthropic/claude-protein-binder-design",
+  "reason": "not an eval set (train-style corpus, 361126 rows)"
+ },
+ {
+  "bench": "modotte_codex_2m_thinking",
+  "repo": "Modotte/CodeX-2M-Thinking",
+  "reason": "not an eval set (training corpus)"
+ },
+ {
+  "bench": "qwen_agentworldbench",
+  "repo": "Qwen/AgentWorldBench",
+  "reason": "deferred: size (slow network)"
+ },
+ {
+  "bench": "shadena_mathnet",
+  "repo": "ShadenA/MathNet",
+  "reason": "not an eval set (training corpus)"
+ },
+ {
+  "bench": "hongzhuyi_vdebench",
+  "repo": "hongzhuyi/VDEBench",
+  "reason": "deferred: size (slow network)"
+ },
+ {
+  "bench": "tasl_lab_uniocc",
+  "repo": "tasl-lab/uniocc",
+  "reason": "no readable data files"
+ },
+ {
+  "bench": "meituan_longcat_wbench",
+  "repo": "meituan-longcat/WBench",
+  "reason": "deferred: not processed before cutoff (slow network)"
+ },
+ {
+  "bench": "tiiuae_pbench",
+  "repo": "tiiuae/PBench",
+  "reason": "deferred: not processed before cutoff (slow network)"
+ },
+ {
+  "bench": "programbench_programbench_tests",
+  "repo": "programbench/ProgramBench-Tests",
+  "reason": "deferred: not processed before cutoff (slow network)"
+ },
+ {
+  "bench": "agents_last_exam_agents_last_exam_reference",
+  "repo": "agents-last-exam/agents-last-exam-reference",
+  "reason": "deferred: not processed before cutoff (slow network)"
+ },
+ {
+  "bench": "keepaceai_movebench",
+  "repo": "KeepaceAI/MoveBench",
+  "reason": "deferred: not processed before cutoff (slow network)"
+ },
+ {
+  "bench": "agents_last_exam_agents_last_exam_data",
+  "repo": "agents-last-exam/agents-last-exam-data",
+  "reason": "deferred: not processed before cutoff (slow network)"
+ },
+ {
+  "bench": "multimodalart_decision_index_leaderboard",
+  "repo": "multimodalart/decision-index-leaderboard",
+  "reason": "deferred: not processed before cutoff (slow network)"
+ },
+ {
+  "bench": "harborframework_terminal_bench_science_lfs",
+  "repo": "harborframework/terminal-bench-science-lfs",
+  "reason": "deferred: not processed before cutoff (slow network)"
+ },
+ {
+  "bench": "frontieror_frontieror",
+  "repo": "frontieror/FrontierOR",
+  "reason": "deferred: not processed before cutoff (slow network)"
+ },
+ {
+  "bench": "benchflow_skillsbench_leaderboard",
+  "repo": "benchflow/skillsbench-leaderboard",
+  "reason": "deferred: not processed before cutoff (slow network)"
+ },
+ {
+  "bench": "multimodalart_decision_index_vision_leaderboard",
+  "repo": "multimodalart/decision-index-vision-leaderboard",
+  "reason": "deferred: not processed before cutoff (slow network)"
+ },
+ {
+  "bench": "zlab_princeton_sweeper_bench_traces",
+  "repo": "zlab-princeton/SWEeper-Bench-traces",
+  "reason": "deferred: not processed before cutoff (slow network)"
+ },
+ {
+  "bench": "menlo_asimov_locomotion_bench",
+  "repo": "Menlo/asimov-locomotion-bench",
+  "reason": "deferred: not processed before cutoff (slow network)"
+ },
+ {
+  "bench": "mackelab_benchmarking_sbi_runs",
+  "repo": "mackelab/benchmarking_sbi_runs",
+  "reason": "deferred: not processed before cutoff (slow network)"
+ },
+ {
+  "bench": "salesforce_giftevalpretrain",
+  "reason": "not an eval set (time-series pretraining corpus, 0 text 13-grams)"
+ }
+]

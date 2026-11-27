@@ -1,0 +1,9 @@
+# Stage 4: tag-only classifiers (no filtering). Run from vendor/run.
+text_field: text
+pipeline:
+  - name: fasttext_annotator
+    kwargs: {fast_text_file: classifiers/models/edu_fasttext.bin, output_field: metadata.edu6, k: 6, max_text_length: 5000}
+  - name: fasttext_annotator
+    kwargs: {fast_text_file: classifiers/models/edu_binary_fasttext.bin, output_field: metadata.edu, k: 2, max_text_length: 5000}
+  - name: fasttext_annotator
+    kwargs: {fast_text_file: classifiers/models/aigen_fasttext.bin, output_field: metadata.aigen, k: 2, max_text_length: 5000}

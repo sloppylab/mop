@@ -1,0 +1,95 @@
+# Bot-wall / challenge / block-page banlist for datamap-rs (doc-level regex_text_filter).
+# Matching is case-insensitive substring (regex-escaped). One entry per line; '#' comments.
+# Two kinds of entries:
+#   <phrase>             removes the doc if the phrase occurs ANYWHERE (only phrases that are specific to challenge pages)
+#   @head:<N> <phrase>   removes the doc only if a LINE STARTS with the phrase within the first N characters (generic phrases that also
+#                        occur in real articles/forms, so they only count when a page BEGINS with them)
+# Generated into configs/dclm_plus.yaml by configs/make_dclm_plus.py (the processor takes one regex, not a file).
+
+# --- Anubis (Techaro proof-of-work wall) ---
+Anubis requires the use of modern JavaScript
+plugins like JShelter will disable
+Making sure you're not a bot
+Protected by Anubis
+Anubis uses a Proof-of-Work scheme
+You are seeing this because the administrator of this website has set up Anubis
+# --- Cloudflare ---
+Just a moment...
+Checking if the site connection is secure
+Enable JavaScript and cookies to continue
+Performance & security by Cloudflare
+Attention Required! | Cloudflare
+Sorry, you have been blocked
+Why have I been blocked?
+This website is using a security service to protect itself from online attacks
+Verify you are human by completing the action below
+Verifying you are human. This may take a few seconds
+needs to review the security of your connection before proceeding
+cf-browser-verification
+# --- generic "checking your browser" interstitials (Cloudbric, Sucuri, Imperva, StackPath, DDoS-Guard, Stile ...) ---
+Checking your browser before accessing
+This process is automatic. Your browser will redirect
+This check is done automatically
+DDoS protection powered by
+DDoS protection by
+Verifying your connection. This should only take a moment
+Please wait while we verify your browser
+Please stand by, while we are checking your browser
+Please wait while your request is being verified
+Checking your browser - please wait
+Request unsuccessful. Incapsula incident ID
+Pardon Our Interruption
+Press & Hold to confirm you are
+Our systems have detected unusual traffic from your computer network
+to keep automated traffic away from the site
+Please complete the security check to access
+@head:200 One more step
+@head:200 Security Check Required
+@head:200 Browser Verification
+# --- Akamai / CloudFront / WAF error pages ---
+You don't have permission to access
+The request could not be satisfied
+Request blocked. We can't connect to the server
+Reference #18.
+Your request has been blocked
+Error 1020
+Error 1015
+Error 1006
+Access to this page has been denied
+The security system for this website has blocked
+# --- other WAF / bot-detection walls (PerimeterX/HUMAN, generic anti-bot gates, found by scanning the slice survivors) ---
+Our automated security system has temporarily restricted access
+Hang on, checking your connection
+Automatic verification in progress
+made us think that you are a bot
+Confirm you're not a robot
+Please confirm that you are not an automated bot
+# --- JS / cookie walls / captcha pages that BEGIN with the phrase (a line start within the first 200 chars) ---
+@head:200 Enable JavaScript to continue
+@head:200 Enable JavaScript and cookies
+@head:200 Please enable JavaScript to continue
+@head:200 Please enable JavaScript and reload
+@head:200 You need to enable JavaScript to run this app
+@head:200 JavaScript is disabled in this browser
+@head:200 JavaScript is currently disabled
+@head:200 Please enable cookies
+@head:200 Verify you are human
+@head:200 Human verification
+@head:200 Are you a robot
+@head:200 I'm not a robot
+@head:200 Access denied
+@head:200 403 Forbidden
+@head:200 Error 403
+@head:200 Error 429
+@head:200 429 Too Many Requests
+@head:200 Security check
+@head:200 Checking your browser
+@head:200 Quick check
+@head:200 Please confirm that you are not
+@head:200 Attention Required
+@head:200 You have been blocked
+@head:200 Zostałeś zablokowany
+@head:200 One more step
+@head:200 Browser Verification
+@head:200 Security Check Required
+@head:200 Please complete the security check

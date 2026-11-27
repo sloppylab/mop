@@ -1,0 +1,108 @@
+name: dclm_plus
+text_field: text
+pipeline:
+  - name: url_substring_filter
+    kwargs:
+      url_key: metadata.warc_url
+      banlist_file: banlists/refinedweb_banned_domains_curated.txt.gz
+      exact_domain_match: true
+      ignore_chars: ['www']
+  - name: url_substring_filter
+    kwargs:
+      url_key: metadata.warc_url
+      banlist_file: banlists/refinedweb_banned_words_strict_reverse_engineered.txt.gz
+      ignore_chars: ['-', '.']
+  - name: url_substring_filter
+    kwargs:
+      url_key: metadata.warc_url
+      banlist_file: banlists/refinedweb_banned_words_hard_reverse_engineered.txt.gz
+      match_substrings: false
+  - name: url_substring_filter
+    kwargs:
+      url_key: metadata.warc_url
+      banlist_file: banlists/refinedweb_banned_words_soft_reverse_engineered.txt.gz
+      num_banned_substrs: 2
+      match_substrings: false
+  # --- dclm_plus: doc-level bot-wall / challenge-page banlist (configs/banlist_botwall.txt) ---
+  - name: regex_text_filter
+    kwargs:
+      text_field: text
+      remove_matches: true
+      regex_string: '(?is)(?:Anubis\ requires\ the\ use\ of\ modern\ JavaScript|plugins\ like\ JShelter\ will\ disable|Making\ sure\ you''re\ not\ a\ bot|Protected\ by\ Anubis|Anubis\ uses\ a\ Proof\-of\-Work\ scheme|You\ are\ seeing\ this\ because\ the\ administrator\ of\ this\ website\ has\ set\ up\ Anubis|Just\ a\ moment\.\.\.|Checking\ if\ the\ site\ connection\ is\ secure|Enable\ JavaScript\ and\ cookies\ to\ continue|Performance\ \&\ security\ by\ Cloudflare|Attention\ Required!\ \|\ Cloudflare|Sorry,\ you\ have\ been\ blocked|Why\ have\ I\ been\ blocked\?|This\ website\ is\ using\ a\ security\ service\ to\ protect\ itself\ from\ online\ attacks|Verify\ you\ are\ human\ by\ completing\ the\ action\ below|Verifying\ you\ are\ human\.\ This\ may\ take\ a\ few\ seconds|needs\ to\ review\ the\ security\ of\ your\ connection\ before\ proceeding|cf\-browser\-verification|Checking\ your\ browser\ before\ accessing|This\ process\ is\ automatic\.\ Your\ browser\ will\ redirect|This\ check\ is\ done\ automatically|DDoS\ protection\ powered\ by|DDoS\ protection\ by|Verifying\ your\ connection\.\ This\ should\ only\ take\ a\ moment|Please\ wait\ while\ we\ verify\ your\ browser|Please\ stand\ by,\ while\ we\ are\ checking\ your\ browser|Please\ wait\ while\ your\ request\ is\ being\ verified|Checking\ your\ browser\ \-\ please\ wait|Request\ unsuccessful\.\ Incapsula\ incident\ ID|Pardon\ Our\ Interruption|Press\ \&\ Hold\ to\ confirm\ you\ are|Our\ systems\ have\ detected\ unusual\ traffic\ from\ your\ computer\ network|to\ keep\ automated\ traffic\ away\ from\ the\ site|Please\ complete\ the\ security\ check\ to\ access|You\ don''t\ have\ permission\ to\ access|The\ request\ could\ not\ be\ satisfied|Request\ blocked\.\ We\ can''t\ connect\ to\ the\ server|Reference\ \#18\.|Your\ request\ has\ been\ blocked|Error\ 1020|Error\ 1015|Error\ 1006|Access\ to\ this\ page\ has\ been\ denied|The\ security\ system\ for\ this\ website\ has\ blocked|Our\ automated\ security\ system\ has\ temporarily\ restricted\ access|Hang\ on,\ checking\ your\ connection|Automatic\ verification\ in\ progress|made\ us\ think\ that\ you\ are\ a\ bot|Confirm\ you''re\ not\ a\ robot|Please\ confirm\ that\ you\ are\ not\ an\ automated\ bot)|\A.{0,200}?(?m:^)(?:One\ more\ step|Security\ Check\ Required|Browser\ Verification|Enable\ JavaScript\ to\ continue|Enable\ JavaScript\ and\ cookies|Please\ enable\ JavaScript\ to\ continue|Please\ enable\ JavaScript\ and\ reload|You\ need\ to\ enable\ JavaScript\ to\ run\ this\ app|JavaScript\ is\ disabled\ in\ this\ browser|JavaScript\ is\ currently\ disabled|Please\ enable\ cookies|Verify\ you\ are\ human|Human\ verification|Are\ you\ a\ robot|I''m\ not\ a\ robot|Access\ denied|403\ Forbidden|Error\ 403|Error\ 429|429\ Too\ Many\ Requests|Security\ check|Checking\ your\ browser|Quick\ check|Please\ confirm\ that\ you\ are\ not|Attention\ Required|You\ have\ been\ blocked|Zostałeś\ zablokowany|One\ more\ step|Browser\ Verification|Security\ Check\ Required|Please\ complete\ the\ security\ check)'
+  - name: newline_removal_modifier
+    kwargs:
+      max_consecutive: 2
+  - name: fasttext_annotator
+    kwargs:
+      fast_text_file: ft_classifiers/lid176.bin
+      output_field: metadata.lang
+  - name: float_filter
+    kwargs:
+      float_field: metadata.lang.__label__en
+      lower_bound: 0.65
+      default: 0.0
+  - name: page_len_filter
+    kwargs:
+      length_type: word
+      lower_bound: 50
+      upper_bound: 100000
+      ignore_punctuation: true
+  - name: word_len_filter
+    kwargs:
+      lower_bound: 3
+      upper_bound: 10
+  - name: symbol_ratio_filter
+    kwargs:
+      max_symbol_to_word_ratio: 0.1
+  - name: bullet_filter
+    kwargs:
+      max_bullet_ratio: 0.9        
+  - name: ellipsis_line_ratio_filter
+    kwargs:
+      max_ratio: 0.3      
+  - name: alphabetic_word_ratio_filter
+    kwargs:
+      max_ratio: 0.2
+  - name: stop_word_filter
+    kwargs:
+      count_unique: false
+      min_stop_word: 2
+  - name: massive_web_repetition_filter
+  - name: word_count_adder
+    kwargs:
+      word_count_field: original_word_count
+  - name: ratio_line_modifier
+    kwargs:
+      upper_bound: 0.5
+      check: uppercase
+  - name: ratio_line_modifier
+    kwargs:
+      upper_bound: 0.999999
+      check: numeric
+  - name: regex_line_modifier
+    kwargs: 
+      regex_string: '^\W*\d(?:,|\.|\d)*(?:K|k|M|m|B|b)?\s+(?:likes|shares|comments|retweets|reposts|quotes|bookmarks|upvotes|downvotes|downloads|views|followers)\W*'
+  - name: line_len_modifier
+    kwargs:
+      lower_bound: 2
+  - name: substring_line_modifier
+    kwargs:
+      banlist: "items in cart"
+      max_length: 10
+      remove_substring_only: true
+  - name: substring_line_modifier
+    kwargs:
+      banlist: "Read more..."
+      max_length: 10
+      remove_substring_only: true
+      location: suffix
+  - name: substring_line_modifier
+    kwargs:
+      banlist: "Sign-in"
+      max_length: 10
+      remove_substring_only: true
+      location: prefix
+  - name: word_removal_ratio_filter
+    kwargs:
+      word_count_field: original_word_count
+      upper_bound: 0.05

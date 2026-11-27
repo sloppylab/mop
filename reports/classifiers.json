@@ -1,0 +1,440 @@
+{
+ "edu": {
+  "n_train": 105135,
+  "n_test": 11721,
+  "hyperparams": {
+   "dim": 96,
+   "wordNgrams": 2,
+   "epoch": 5,
+   "lr": 0.1,
+   "minCount": 3,
+   "bucket": 2000000,
+   "loss": "softmax",
+   "thread": 8,
+   "minn": 0,
+   "maxn": 0
+  },
+  "test_score_dist": [
+   1467,
+   6603,
+   2591,
+   854,
+   206,
+   0
+  ],
+  "bucket_accuracy": 0.6443136251173108,
+  "bucket_macro_f1": 0.3846660646770094,
+  "bucket_report": {
+   "0": {
+    "precision": 0.7328571428571429,
+    "recall": 0.3496932515337423,
+    "f1-score": 0.4734656206737425,
+    "support": 1467.0
+   },
+   "1": {
+    "precision": 0.6946328692133762,
+    "recall": 0.8839921247917614,
+    "f1-score": 0.7779554844728775,
+    "support": 6603.0
+   },
+   "2": {
+    "precision": 0.45672664952870606,
+    "recall": 0.41142416055576997,
+    "f1-score": 0.43289340101522844,
+    "support": 2591.0
+   },
+   "3": {
+    "precision": 0.4788732394366197,
+    "recall": 0.1592505854800937,
+    "f1-score": 0.2390158172231986,
+    "support": 854.0
+   },
+   "4": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 206.0
+   },
+   "accuracy": 0.6443136251173108,
+   "macro avg": {
+    "precision": 0.47261798020716894,
+    "recall": 0.36087202447227346,
+    "f1-score": 0.3846660646770094,
+    "support": 11721.0
+   },
+   "weighted avg": {
+    "precision": 0.6188975991293493,
+    "recall": 0.6443136251173108,
+    "f1-score": 0.6106271170925569,
+    "support": 11721.0
+   }
+  },
+  "confusion_rows_true_cols_pred": [
+   [
+    513,
+    933,
+    21,
+    0,
+    0,
+    0
+   ],
+   [
+    177,
+    5837,
+    580,
+    9,
+    0,
+    0
+   ],
+   [
+    10,
+    1461,
+    1066,
+    54,
+    0,
+    0
+   ],
+   [
+    0,
+    154,
+    564,
+    136,
+    0,
+    0
+   ],
+   [
+    0,
+    18,
+    103,
+    85,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "spearman_expected_score_vs_int_score": 0.6766324233878629,
+  "binary_from_6class_P(>=3)>0.5": {
+   "precision": 0.7734627831715211,
+   "recall": 0.22547169811320755,
+   "f1": 0.3491599707815924
+  },
+  "binary_model_thr0.5": {
+   "precision": 0.7387033398821218,
+   "recall": 0.35471698113207545,
+   "f1": 0.4792861695347355
+  },
+  "binary_model_best_f1_threshold": {
+   "f1": 0.5707479752262983,
+   "threshold": 0.3
+  },
+  "spearman_binary_model_p_edu_vs_int_score": 0.6390148159951075,
+  "published_fineweb_edu_classifier": {
+   "note": "Snowflake-arctic-embed-m + regression head; holdout 46,867 Llama3 samples (model card)",
+   "accuracy": 0.71,
+   "macro_f1": 0.5,
+   "binary_thr3_f1": 0.82
+  }
+ },
+ "aigen": {
+  "hyperparams": {
+   "dim": 64,
+   "wordNgrams": 2,
+   "epoch": 10,
+   "lr": 0.1,
+   "minCount": 3,
+   "bucket": 2000000
+  },
+  "val_acc": 0.8137794210478853,
+  "n_train": 84302,
+  "train_human": 42151,
+  "train_families": {
+   "t5": 16748,
+   "eleuther": 4544,
+   "opt": 9543,
+   "openai": 11316
+  },
+  "held_out_families": [
+   "llama"
+  ],
+  "test_seen_generators": {
+   "n": 24045,
+   "acc": 0.8211686421293408,
+   "machine_recall": 0.6875634002840333,
+   "human_fpr": 0.08599422006061888,
+   "per_family_recall": {
+    "eleuther": {
+     "n": 757,
+     "recall": 0.8599735799207398
+    },
+    "openai": {
+     "n": 4082,
+     "recall": 0.7596766291033807
+    },
+    "opt": {
+     "n": 1795,
+     "recall": 0.7816155988857939
+    },
+    "t5": {
+     "n": 3224,
+     "recall": 0.5034119106699751
+    }
+   },
+   "per_generator_recall": {
+    "flan_t5_base": {
+     "n": 464,
+     "recall": 0.504
+    },
+    "flan_t5_large": {
+     "n": 461,
+     "recall": 0.508
+    },
+    "flan_t5_small": {
+     "n": 459,
+     "recall": 0.512
+    },
+    "flan_t5_xl": {
+     "n": 456,
+     "recall": 0.52
+    },
+    "flan_t5_xxl": {
+     "n": 455,
+     "recall": 0.437
+    },
+    "gpt-3.5-trubo": {
+     "n": 1381,
+     "recall": 0.852
+    },
+    "gpt_j": {
+     "n": 390,
+     "recall": 0.869
+    },
+    "gpt_neox": {
+     "n": 367,
+     "recall": 0.85
+    },
+    "opt_1.3b": {
+     "n": 451,
+     "recall": 0.761
+    },
+    "opt_125m": {
+     "n": 442,
+     "recall": 0.74
+    },
+    "opt_350m": {
+     "n": 445,
+     "recall": 0.903
+    },
+    "opt_iml_max_1.3b": {
+     "n": 457,
+     "recall": 0.724
+    },
+    "t0_11b": {
+     "n": 465,
+     "recall": 0.546
+    },
+    "t0_3b": {
+     "n": 464,
+     "recall": 0.496
+    },
+    "text-davinci-002": {
+     "n": 1318,
+     "recall": 0.618
+    },
+    "text-davinci-003": {
+     "n": 1383,
+     "recall": 0.803
+    }
+   },
+   "per_domain_acc": {
+    "mage-cmv": {
+     "n": 4052,
+     "acc": 0.897
+    },
+    "mage-eli5": {
+     "n": 5169,
+     "acc": 0.782
+    },
+    "mage-roct": {
+     "n": 198,
+     "acc": 0.712
+    },
+    "mage-sci": {
+     "n": 188,
+     "acc": 0.798
+    },
+    "mage-tldr": {
+     "n": 4141,
+     "acc": 0.759
+    },
+    "mage-wp": {
+     "n": 4848,
+     "acc": 0.845
+    },
+    "mage-xsum": {
+     "n": 5449,
+     "acc": 0.833
+    }
+   },
+   "auroc": 0.8671951680737552,
+   "threshold_for_1pct_human_fpr": 0.9839890003204346,
+   "machine_recall_at_that_threshold": 0.2646581456684926
+  },
+  "test_heldout_families": {
+   "n": 13586,
+   "acc": 0.7203739143235683,
+   "machine_recall": 0.5273075224495805,
+   "human_fpr": 0.08655969380244369,
+   "per_family_recall": {
+    "llama": {
+     "n": 6793,
+     "recall": 0.5273075224495805
+    }
+   },
+   "per_generator_recall": {
+    "13B": {
+     "n": 629,
+     "recall": 0.18
+    },
+    "30B": {
+     "n": 640,
+     "recall": 0.159
+    },
+    "65B": {
+     "n": 638,
+     "recall": 0.15
+    },
+    "7B": {
+     "n": 635,
+     "recall": 0.17
+    },
+    "GLM130B": {
+     "n": 616,
+     "recall": 0.235
+    },
+    "bloom_7b": {
+     "n": 596,
+     "recall": 0.919
+    },
+    "opt_13b": {
+     "n": 564,
+     "recall": 0.855
+    },
+    "opt_2.7b": {
+     "n": 621,
+     "recall": 0.865
+    },
+    "opt_30b": {
+     "n": 628,
+     "recall": 0.833
+    },
+    "opt_6.7b": {
+     "n": 607,
+     "recall": 0.75
+    },
+    "opt_iml_30b": {
+     "n": 619,
+     "recall": 0.764
+    }
+   },
+   "per_domain_acc": {
+    "mage-cmv": {
+     "n": 1983,
+     "acc": 0.783
+    },
+    "mage-eli5": {
+     "n": 2616,
+     "acc": 0.718
+    },
+    "mage-roct": {
+     "n": 1098,
+     "acc": 0.505
+    },
+    "mage-sci": {
+     "n": 959,
+     "acc": 0.559
+    },
+    "mage-tldr": {
+     "n": 2020,
+     "acc": 0.707
+    },
+    "mage-wp": {
+     "n": 2281,
+     "acc": 0.786
+    },
+    "mage-xsum": {
+     "n": 2629,
+     "acc": 0.777
+    }
+   },
+   "auroc": 0.8012965650835698,
+   "threshold_for_1pct_human_fpr": 0.9840131402015686,
+   "machine_recall_at_that_threshold": 0.20418077432651258
+  },
+  "test_mage_ood_gpt": {
+   "n": 1562,
+   "acc": 0.7106274007682458,
+   "machine_recall": 0.6075,
+   "human_fpr": 0.18110236220472442,
+   "per_family_recall": {
+    "ood": {
+     "n": 800,
+     "recall": 0.6075
+    }
+   },
+   "per_generator_recall": {
+    "cnn_gpt4": {
+     "n": 200,
+     "recall": 0.58
+    },
+    "dialogsum_gpt4": {
+     "n": 200,
+     "recall": 0.84
+    },
+    "imdb_gpt4": {
+     "n": 200,
+     "recall": 0.34
+    },
+    "pubmed_gpt4": {
+     "n": 200,
+     "recall": 0.67
+    }
+   },
+   "per_domain_acc": {
+    "mage-ood": {
+     "n": 1562,
+     "acc": 0.711
+    }
+   },
+   "auroc": 0.807107939632546,
+   "threshold_for_1pct_human_fpr": 0.9907644391059875,
+   "machine_recall_at_that_threshold": 0.10125
+  },
+  "c4_2019_human": {
+   "n": 20000,
+   "fpr_at_05": 0.2464,
+   "fpr_at_09": 0.0851,
+   "fpr_at_099": 0.02465,
+   "mean_p_machine": 0.29609814286231995
+  }
+ },
+ "dclm_oh_eli5": {
+  "downloaded": false,
+  "reason": "network too slow; optional",
+  "repo": "mlfoundations/fasttext-oh-eli5",
+  "revision": "cd8b714a90f2dbcd3b02cf5fc972e5d7c7f4f107",
+  "file": "openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train.bin",
+  "size_bytes": 2387190433,
+  "license": "mit",
+  "labels": [
+   "__label__hq",
+   "__label__cc"
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+{"run":"audit_kimik3_300","reference":"slice_en_all (deepseek-v4.1-flash)","n":300,"list_cost_usd":1.39,
+ "llm_edu":{"spearman":0.75,"exact":0.58,"within1":0.99},
+ "llm_llm_likelihood":{"spearman":0.87,"exact":0.44,"within1":0.85,"agree_ge4":0.89},
+ "llm_info_density":{"spearman":0.83,"exact":0.57,"within1":0.97},
+ "llm_is_boilerplate":{"agree":0.86}}

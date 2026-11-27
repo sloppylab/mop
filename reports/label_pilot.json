@@ -1,0 +1,222 @@
+{
+ "n_docs_pilot": 300,
+ "per_model": {
+  "deepseek-v4.1-flash": {
+   "n_calls_logged": 300,
+   "n_parsed": 300,
+   "parse_failure_rate": 0.0,
+   "list_cost_total": 0.0559,
+   "cost_per_1k_docs": 0.186,
+   "mean_in_tok": 1242.0,
+   "mean_out_tok": 56.8,
+   "latency_p50_s": 1.92,
+   "latency_p90_s": 4.53,
+   "edu_dist": {
+    "0": 63,
+    "1": 158,
+    "2": 57,
+    "3": 18,
+    "4": 4,
+    "5": 0
+   },
+   "llm_likelihood_dist": {
+    "0": 12,
+    "1": 73,
+    "2": 40,
+    "3": 42,
+    "4": 93,
+    "5": 40
+   },
+   "boilerplate_rate": 0.257
+  },
+  "glm-5.3": {
+   "n_calls_logged": 100,
+   "n_parsed": 99,
+   "parse_failure_rate": 0.01,
+   "list_cost_total": 0.1652,
+   "cost_per_1k_docs": 1.652,
+   "mean_in_tok": 1247.0,
+   "mean_out_tok": 55.2,
+   "latency_p50_s": 2.13,
+   "latency_p90_s": 20.24,
+   "edu_dist": {
+    "0": 30,
+    "1": 59,
+    "2": 8,
+    "3": 2,
+    "4": 0,
+    "5": 0
+   },
+   "llm_likelihood_dist": {
+    "0": 17,
+    "1": 14,
+    "2": 11,
+    "3": 14,
+    "4": 35,
+    "5": 8
+   },
+   "boilerplate_rate": 0.232
+  },
+  "kimi-k3": {
+   "n_calls_logged": 100,
+   "n_parsed": 100,
+   "parse_failure_rate": 0.0,
+   "list_cost_total": 0.4668,
+   "cost_per_1k_docs": 4.668,
+   "mean_in_tok": 1251.0,
+   "mean_out_tok": 61.0,
+   "latency_p50_s": 2.08,
+   "latency_p90_s": 2.35,
+   "edu_dist": {
+    "0": 38,
+    "1": 44,
+    "2": 13,
+    "3": 5,
+    "4": 0,
+    "5": 0
+   },
+   "llm_likelihood_dist": {
+    "0": 23,
+    "1": 15,
+    "2": 5,
+    "3": 10,
+    "4": 40,
+    "5": 7
+   },
+   "boilerplate_rate": 0.19
+  }
+ },
+ "inter_annotator": {
+  "deepseek-v4.1-flash_vs_glm-5.3": {
+   "edu": {
+    "spearman": 0.554,
+    "exact": 0.566,
+    "within1": 0.97,
+    "mean_diff_other_minus_dsv41": -0.31
+   },
+   "info_density": {
+    "spearman": 0.741,
+    "exact": 0.354,
+    "within1": 0.879,
+    "mean_diff_other_minus_dsv41": -0.73
+   },
+   "llm_likelihood": {
+    "spearman": 0.897,
+    "exact": 0.535,
+    "within1": 0.96,
+    "mean_diff_other_minus_dsv41": -0.38
+   },
+   "n": 99
+  },
+  "deepseek-v4.1-flash_vs_kimi-k3": {
+   "edu": {
+    "spearman": 0.708,
+    "exact": 0.65,
+    "within1": 0.98,
+    "mean_diff_other_minus_dsv41": -0.28
+   },
+   "info_density": {
+    "spearman": 0.795,
+    "exact": 0.55,
+    "within1": 0.96,
+    "mean_diff_other_minus_dsv41": 0.35
+   },
+   "llm_likelihood": {
+    "spearman": 0.883,
+    "exact": 0.48,
+    "within1": 0.9,
+    "mean_diff_other_minus_dsv41": -0.5
+   },
+   "n": 100
+  },
+  "glm-5.3_vs_kimi-k3": {
+   "edu": {
+    "spearman": 0.684
+   },
+   "info_density": {
+    "spearman": 0.777
+   },
+   "llm_likelihood": {
+    "spearman": 0.872
+   }
+  }
+ },
+ "fasttext_vs_llm_dsv41": {
+  "n": 300,
+  "spearman_edu6_expected_vs_llm_edu": 0.603,
+  "spearman_edu6_expected_vs_llm_info_density": 0.627,
+  "spearman_fasttext_binary_Pedu_vs_llm_edu": 0.567,
+  "spearman_fasttext_P_machine_vs_llm_likelihood": 0.053,
+  "spearman_fasttext_edu6_vs_llm_likelihood": 0.163,
+  "mean_P_machine_by_llm_likelihood": {
+   "0": 0.204,
+   "1": 0.34,
+   "2": 0.339,
+   "3": 0.36,
+   "4": 0.289,
+   "5": 0.398
+  },
+  "mean_fasttext_edu_by_llm_likelihood": {
+   "0": 1.061,
+   "1": 1.092,
+   "2": 0.996,
+   "3": 1.077,
+   "4": 1.206,
+   "5": 1.385
+  },
+  "frac_llm_likelihood_ge4": 0.443,
+  "frac_fasttext_machine_gt_0.5": 0.283
+ },
+ "examples_fasttext_edu_high_llm_says_filler": [
+  {
+   "id": "b70aafc75de2379e5ae15962fd01b9e4",
+   "url": "https://nursing.ufl.edu/programs/crim/",
+   "fasttext_edu6_expected": 2.84,
+   "llm_edu": 1,
+   "llm_likelihood": 5,
+   "llm_info_density": 2,
+   "reason": "Promotional marketing copy with repetitive filler and hollow summary phrases",
+   "snippet": "Clinical Reimagined Immersion Model© Reimagining clinical nursing education  The Clinical Reimagined Immersion Model (CRIM©) is an innovative approach to clinical nursing education developed by the Un"
+  },
+  {
+   "id": "ce5ec3922612a6a7c4b526895720e44c",
+   "url": "https://stagliuzza.com/news/cedar-grove-louisiana-environmental-lawyer-and-toxic-exposure-law-firm/",
+   "fasttext_edu6_expected": 2.49,
+   "llm_edu": 2,
+   "llm_likelihood": 5,
+   "llm_info_density": 2,
+   "reason": "SEO law-firm filler with keyword stuffing and generic listicle phrasing.",
+   "snippet": "Cedar Grove, Louisiana Environmental Lawyer and Toxic Exposure Law Firm  By mayconCities  How can a Louisiana environmental lawyer be of assistance to offshore workers and property owners in Cedar Gro"
+  },
+  {
+   "id": "2e1b3ddf386fba17f6782ed6543957ff",
+   "url": "https://marybarbera.com/6-strategies-increase-talking-decrease-toddler-tantrums/",
+   "fasttext_edu6_expected": 2.45,
+   "llm_edu": 3,
+   "llm_likelihood": 4,
+   "llm_info_density": 2,
+   "reason": "Generic listicle phrasing and hollow promotional summaries dominate.",
+   "snippet": "6 Strategies to Increase Talking and Decrease Toddler Tantrums  Want to Learn how to Increase Talking & Decrease Tantrums in Children with Autism or Toddlers Showing Signs?  Want to start making a dif"
+  },
+  {
+   "id": "2c303a14c52d8a4aa78287c615acf0c7",
+   "url": "https://mindsetreprogramado.com/en/nonverbal-communication/the-body-speaks-discover-the-secrets-of-silent-language/",
+   "fasttext_edu6_expected": 2.45,
+   "llm_edu": 2,
+   "llm_likelihood": 5,
+   "llm_info_density": 2,
+   "reason": "generic inspirational filler, vague claims, SEO phrasing, hollow summaries",
+   "snippet": "The body speaks: discover the secrets of silent language  Nonverbal communication Getting your Trinity Audio player ready...  Before words existed, the body already communicated. Before we learned to "
+  },
+  {
+   "id": "976ff96514934c02582852a90c42a476",
+   "url": "https://ipvsecurity.com/cyber-news/how-did-hackers-attack-the-claude-code-ai-engine/",
+   "fasttext_edu6_expected": 2.4,
+   "llm_edu": 2,
+   "llm_likelihood": 4,
+   "llm_info_density": 3,
+   "reason": "Generic listicle phrasing, formulaic section headings, hollow summary tone",
+   "snippet": "Back to Insights AI Security  How did hackers attack the Claude Code AI engine?  4 min read Cyber Pro  The Next Generation of Cyberattacks: AI Agents Replacing Entire Attack Teams  In September 2025, "
+  }
+ ]
+}

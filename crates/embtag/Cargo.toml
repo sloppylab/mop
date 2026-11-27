@@ -1,0 +1,34 @@
+[package]
+name = "embtag"
+version = "0.1.0"
+edition = "2021"
+description = "Dolma documents.jsonl.zst -> e5-small embeddings (ONNX int8, ort) -> linear heads -> Dolma attribute files"
+license = "Apache-2.0"
+
+[features]
+default = []
+coreml = ["ort/coreml"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokenizers = { version = "0.23", default-features = false, features = ["onig"] }
+zstd = "0.13"
+npyz = { version = "0.9", features = ["npz"] }
+# api-22+ makes ort install an automatic EP selection policy (MaxEfficiency) that picks CoreML and is ~5x slower and
+# numerically different; stay below api-22.
+ort = { version = "2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "download-binaries", "tls-native", "copy-dylibs", "api-21"] }
+ndarray = "0.16"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[profile.test]
+opt-level = 2

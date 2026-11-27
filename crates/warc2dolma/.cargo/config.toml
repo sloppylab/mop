@@ -1,0 +1,9 @@
+# Machine-local: points resiliparse's build.rs at the lexbor/uchardet we built with ./setup_native.sh
+[env]
+RESILIPARSE_USE_SYSTEM_LIBS = "1"
+RESILIPARSE_STATIC_LIBS = "1"
+BINDGEN_EXTRA_CLANG_ARGS = "-I/Users/rumata/disk/sloppylab/mop/crates/warc2dolma/.tools/prefix/include"
+LIBCLANG_PATH = "/Library/Developer/CommandLineTools/usr/lib"
+
+[build]
+rustflags = ["-L", "native=/Users/rumata/disk/sloppylab/mop/crates/warc2dolma/.tools/prefix/lib"]

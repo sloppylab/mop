@@ -1,0 +1,143 @@
+{
+ "n_train": 105135,
+ "n_test": 11721,
+ "hyperparams": {
+  "dim": 96,
+  "wordNgrams": 2,
+  "epoch": 5,
+  "lr": 0.1,
+  "minCount": 3,
+  "bucket": 2000000,
+  "loss": "softmax",
+  "thread": 8,
+  "minn": 0,
+  "maxn": 0
+ },
+ "test_score_dist": [
+  1467,
+  6603,
+  2591,
+  854,
+  206,
+  0
+ ],
+ "bucket_accuracy": 0.6443136251173108,
+ "bucket_macro_f1": 0.3846660646770094,
+ "bucket_report": {
+  "0": {
+   "precision": 0.7328571428571429,
+   "recall": 0.3496932515337423,
+   "f1-score": 0.4734656206737425,
+   "support": 1467.0
+  },
+  "1": {
+   "precision": 0.6946328692133762,
+   "recall": 0.8839921247917614,
+   "f1-score": 0.7779554844728775,
+   "support": 6603.0
+  },
+  "2": {
+   "precision": 0.45672664952870606,
+   "recall": 0.41142416055576997,
+   "f1-score": 0.43289340101522844,
+   "support": 2591.0
+  },
+  "3": {
+   "precision": 0.4788732394366197,
+   "recall": 0.1592505854800937,
+   "f1-score": 0.2390158172231986,
+   "support": 854.0
+  },
+  "4": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1-score": 0.0,
+   "support": 206.0
+  },
+  "accuracy": 0.6443136251173108,
+  "macro avg": {
+   "precision": 0.47261798020716894,
+   "recall": 0.36087202447227346,
+   "f1-score": 0.3846660646770094,
+   "support": 11721.0
+  },
+  "weighted avg": {
+   "precision": 0.6188975991293493,
+   "recall": 0.6443136251173108,
+   "f1-score": 0.6106271170925569,
+   "support": 11721.0
+  }
+ },
+ "confusion_rows_true_cols_pred": [
+  [
+   513,
+   933,
+   21,
+   0,
+   0,
+   0
+  ],
+  [
+   177,
+   5837,
+   580,
+   9,
+   0,
+   0
+  ],
+  [
+   10,
+   1461,
+   1066,
+   54,
+   0,
+   0
+  ],
+  [
+   0,
+   154,
+   564,
+   136,
+   0,
+   0
+  ],
+  [
+   0,
+   18,
+   103,
+   85,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "spearman_expected_score_vs_int_score": 0.6766324233878629,
+ "binary_from_6class_P(>=3)>0.5": {
+  "precision": 0.7734627831715211,
+  "recall": 0.22547169811320755,
+  "f1": 0.3491599707815924
+ },
+ "binary_model_thr0.5": {
+  "precision": 0.7387033398821218,
+  "recall": 0.35471698113207545,
+  "f1": 0.4792861695347355
+ },
+ "binary_model_best_f1_threshold": {
+  "f1": 0.5707479752262983,
+  "threshold": 0.3
+ },
+ "spearman_binary_model_p_edu_vs_int_score": 0.6390148159951075,
+ "published_fineweb_edu_classifier": {
+  "note": "Snowflake-arctic-embed-m + regression head; holdout 46,867 Llama3 samples (model card)",
+  "accuracy": 0.71,
+  "macro_f1": 0.5,
+  "binary_thr3_f1": 0.82
+ }
+}

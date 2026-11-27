@@ -1,0 +1,536 @@
+{
+ "norm": "lowercase; tokens = regex [^\\W_]+ (unicode alnum runs, punctuation stripped); 13-gram = 13 consecutive tokens; items with <13 tokens give 0",
+ "per_bench": {
+  "gpqa_diamond": {
+   "items": 198,
+   "tokens": 46278,
+   "unique_13grams": 42832
+  },
+  "mmlu": {
+   "items": 15858,
+   "tokens": 1393898,
+   "unique_13grams": 1022113
+  },
+  "mmlu_pro": {
+   "items": 12102,
+   "tokens": 1570161,
+   "unique_13grams": 1333674
+  },
+  "arc_easy": {
+   "items": 2946,
+   "tokens": 127748,
+   "unique_13grams": 91742
+  },
+  "arc_challenge": {
+   "items": 1471,
+   "tokens": 78125,
+   "unique_13grams": 60110
+  },
+  "hellaswag": {
+   "items": 20045,
+   "tokens": 3107124,
+   "unique_13grams": 2701768
+  },
+  "piqa": {
+   "items": 4922,
+   "tokens": 256406,
+   "unique_13grams": 156455
+  },
+  "winogrande": {
+   "items": 3034,
+   "tokens": 66130,
+   "unique_13grams": 27312
+  },
+  "boolq": {
+   "items": 3270,
+   "tokens": 344133,
+   "unique_13grams": 272943
+  },
+  "openbookqa": {
+   "items": 1000,
+   "tokens": 31704,
+   "unique_13grams": 19676
+  },
+  "commonsenseqa": {
+   "items": 2361,
+   "tokens": 65589,
+   "unique_13grams": 37257
+  },
+  "siqa": {
+   "items": 1954,
+   "tokens": 71419,
+   "unique_13grams": 47363
+  },
+  "gsm8k": {
+   "items": 1319,
+   "tokens": 143403,
+   "unique_13grams": 127455
+  },
+  "math_500": {
+   "items": 500,
+   "tokens": 73325,
+   "unique_13grams": 66371
+  },
+  "math_full": {
+   "items": 10000,
+   "tokens": 1427516,
+   "unique_13grams": 624361
+  },
+  "aime_2024": {
+   "items": 30,
+   "tokens": 26477,
+   "unique_13grams": 25188
+  },
+  "aime_2025": {
+   "items": 30,
+   "tokens": 2868,
+   "unique_13grams": 2465
+  },
+  "aime_2026": {
+   "items": 30,
+   "tokens": 2308,
+   "unique_13grams": 1933
+  },
+  "humaneval": {
+   "items": 164,
+   "tokens": 28789,
+   "unique_13grams": 25552
+  },
+  "humaneval_plus": {
+   "items": 164,
+   "tokens": 1578231,
+   "unique_13grams": 1154886
+  },
+  "mbpp": {
+   "items": 600,
+   "tokens": 46923,
+   "unique_13grams": 38892
+  },
+  "mbpp_plus": {
+   "items": 378,
+   "tokens": 27471,
+   "unique_13grams": 22641
+  },
+  "bbh": {
+   "items": 6511,
+   "tokens": 434072,
+   "unique_13grams": 190694
+  },
+  "drop": {
+   "items": 9535,
+   "tokens": 1928596,
+   "unique_13grams": 216096
+  },
+  "triviaqa": {
+   "items": 17944,
+   "tokens": 401339,
+   "unique_13grams": 101600
+  },
+  "nq_open": {
+   "items": 3610,
+   "tokens": 47704,
+   "unique_13grams": 6787
+  },
+  "squad": {
+   "items": 10570,
+   "tokens": 1485411,
+   "unique_13grams": 368611
+  },
+  "squad_v2": {
+   "items": 11873,
+   "tokens": 1692858,
+   "unique_13grams": 260447
+  },
+  "cruxeval": {
+   "items": 800,
+   "tokens": 21385,
+   "unique_13grams": 11816
+  },
+  "ds1000": {
+   "items": 1000,
+   "tokens": 486337,
+   "unique_13grams": 198799
+  },
+  "multipl_e": {
+   "items": 12667,
+   "tokens": 1405507,
+   "unique_13grams": 874504
+  },
+  "swebench_verified": {
+   "items": 500,
+   "tokens": 431502,
+   "unique_13grams": 384526
+  },
+  "ifeval": {
+   "items": 541,
+   "tokens": 20120,
+   "unique_13grams": 13303
+  },
+  "joschka_big_bench_hard": {
+   "items": 6538,
+   "tokens": 448564,
+   "unique_13grams": 192165
+  },
+  "futuresearch_ai_btf_3": {
+   "items": 1783,
+   "tokens": 2159117,
+   "unique_13grams": 2004514
+  },
+  "tencent_cl_bench": {
+   "items": 1899,
+   "tokens": 12047948,
+   "unique_13grams": 4931801
+  },
+  "tencent_cl_bench_life": {
+   "items": 405,
+   "tokens": 4005021,
+   "unique_13grams": 3488598
+  },
+  "finzdata_forecast_bench": {
+   "items": 1448,
+   "tokens": 21726,
+   "unique_13grams": 4904
+  },
+  "oitaaa_gdp_pdf": {
+   "items": 100,
+   "tokens": 58836,
+   "unique_13grams": 53297
+  },
+  "openai_gdpval": {
+   "items": 220,
+   "tokens": 718321,
+   "unique_13grams": 594217
+  },
+  "lthn_livebench": {
+   "items": 2203,
+   "tokens": 1042228,
+   "unique_13grams": 520257
+  },
+  "sapiens_technology_simple_bench": {
+   "items": 10,
+   "tokens": 1272,
+   "unique_13grams": 1151
+  },
+  "google_simpleqa_verified": {
+   "items": 1000,
+   "tokens": 52054,
+   "unique_13grams": 40011
+  },
+  "harborframework_terminal_bench": {
+   "items": 66,
+   "tokens": 46338,
+   "unique_13grams": 42605
+  },
+  "scaleai_swe_bench_pro": {
+   "items": 1424,
+   "tokens": 5338452,
+   "unique_13grams": 2413127
+  },
+  "claw_eval_claw_eval": {
+   "items": 300,
+   "tokens": 18319,
+   "unique_13grams": 13923
+  },
+  "llamaindex_parsebench_2": {
+   "items": 4317,
+   "tokens": 13189268,
+   "unique_13grams": 9723849
+  },
+  "agents_last_exam_agents_last_exam": {
+   "items": 122,
+   "tokens": 55803,
+   "unique_13grams": 53370
+  },
+  "llamaindex_extractbench": {
+   "items": 370,
+   "tokens": 4882382,
+   "unique_13grams": 1951860
+  },
+  "harborframework_terminal_bench_2_1": {
+   "items": 89,
+   "tokens": 32250,
+   "unique_13grams": 26651
+  },
+  "allenai_ifbench_test": {
+   "items": 300,
+   "tokens": 18864,
+   "unique_13grams": 13347
+  },
+  "vclab_polyu_omnicompass": {
+   "items": 3180,
+   "tokens": 139350,
+   "unique_13grams": 99813
+  },
+  "internlm_wildclawbench": {
+   "items": 19517,
+   "tokens": 575815,
+   "unique_13grams": 237558
+  },
+  "matharena_aime_2026": {
+   "items": 30,
+   "tokens": 2279,
+   "unique_13grams": 1904
+  },
+  "joelniklaus_lexam_hard": {
+   "items": 518,
+   "tokens": 221438,
+   "unique_13grams": 190088
+  },
+  "intelligencelab_long_horizon_terminal_bench": {
+   "items": 154,
+   "tokens": 88816,
+   "unique_13grams": 40478
+  },
+  "swe_bench_swe_bench_multilingual": {
+   "items": 300,
+   "tokens": 508958,
+   "unique_13grams": 367376
+  },
+  "benchflow_skillsbench": {
+   "items": 12302,
+   "tokens": 317699,
+   "unique_13grams": 164870
+  },
+  "mme_benchmarks_video_mme_v2": {
+   "items": 3200,
+   "tokens": 455291,
+   "unique_13grams": 397994
+  },
+  "mbzuai_longshot_bench": {
+   "items": 3401,
+   "tokens": 1112263,
+   "unique_13grams": 929129
+  },
+  "matharena_hmmt_feb_2026": {
+   "items": 33,
+   "tokens": 1893,
+   "unique_13grams": 1497
+  },
+  "delores_lin_mdpbench": {
+   "items": 2720,
+   "tokens": 2056532,
+   "unique_13grams": 489240
+  },
+  "actava_chi_bench": {
+   "items": 101,
+   "tokens": 7687,
+   "unique_13grams": 4812
+  },
+  "internscience_researchclawbench": {
+   "items": 57,
+   "tokens": 106667,
+   "unique_13grams": 87224
+  },
+  "likaixin_screenspot_pro": {
+   "items": 1581,
+   "tokens": 16431,
+   "unique_13grams": 1249
+  },
+  "crosbylegal_redlinebench": {
+   "items": 140,
+   "tokens": 28300,
+   "unique_13grams": 15563
+  },
+  "swe_bench_swe_bench_multimodal": {
+   "items": 580,
+   "tokens": 2386142,
+   "unique_13grams": 1113684
+  },
+  "ondevicemednotes_healthbench": {
+   "items": 5000,
+   "tokens": 7447083,
+   "unique_13grams": 5676209
+  },
+  "tonychenxyz_livecodebench": {
+   "items": 2110,
+   "tokens": 756596,
+   "unique_13grams": 345753
+  },
+  "codelion_simpleqa_verified": {
+   "items": 1000,
+   "tokens": 52054,
+   "unique_13grams": 40011
+  },
+  "harborframework_terminal_bench_2_0": {
+   "items": 71,
+   "tokens": 15867,
+   "unique_13grams": 15045
+  },
+  "upstagesharespace_automationbench": {
+   "items": 600,
+   "tokens": 1548444,
+   "unique_13grams": 688061
+  },
+  "sunblaze_ucb_cybergym": {
+   "items": 1507,
+   "tokens": 168040,
+   "unique_13grams": 139188
+  },
+  "unipatai_babyvision": {
+   "items": 388,
+   "tokens": 79463,
+   "unique_13grams": 67021
+  },
+  "sec_bench_sec_bench_pro": {
+   "items": 366,
+   "tokens": 421892,
+   "unique_13grams": 188844
+  },
+  "ai_for_good_lab_global_mmlu_lite": {
+   "items": 1831,
+   "tokens": 142347,
+   "unique_13grams": 110183
+  },
+  "eit_nlp_mmau": {
+   "items": 9000,
+   "tokens": 269257,
+   "unique_13grams": 150613
+  },
+  "google_deepsearchqa": {
+   "items": 900,
+   "tokens": 57648,
+   "unique_13grams": 46812
+  },
+  "maxwell_jia_aime_2024": {
+   "items": 30,
+   "tokens": 9065,
+   "unique_13grams": 8686
+  },
+  "eleutherai_drop": {
+   "items": 9536,
+   "tokens": 1945022,
+   "unique_13grams": 229965
+  },
+  "jobbench_job_bench": {
+   "items": 65,
+   "tokens": 159409,
+   "unique_13grams": 154908
+  },
+  "handshake_ai_research_bankertoolbench": {
+   "items": 100,
+   "tokens": 422038,
+   "unique_13grams": 386748
+  },
+  "josancamon_paperbench": {
+   "items": 23,
+   "tokens": 16267,
+   "unique_13grams": 15314
+  },
+  "meta_agents_research_environments_gaia2": {
+   "items": 963,
+   "tokens": 12480301,
+   "unique_13grams": 107080
+  },
+  "scaleai_multichallenge": {
+   "items": 266,
+   "tokens": 342763,
+   "unique_13grams": 295567
+  },
+  "vals_ai_finance_agent": {
+   "items": 511,
+   "tokens": 12356,
+   "unique_13grams": 7468
+  },
+  "mmmu_mmmu": {
+   "items": 420,
+   "tokens": 28672,
+   "unique_13grams": 18754
+  },
+  "zai_org_zclawbench": {
+   "items": 696,
+   "tokens": 4746634,
+   "unique_13grams": 3103428
+  },
+  "qwen_recreationbench": {
+   "items": 500,
+   "tokens": 900,
+   "unique_13grams": 0
+  },
+  "gsma_leaderboard": {
+   "items": 91,
+   "tokens": 2916,
+   "unique_13grams": 1824
+  },
+  "wis_k_instruction_following_eval": {
+   "items": 541,
+   "tokens": 25027,
+   "unique_13grams": 17482
+  },
+  "scaleai_scipredict": {
+   "items": 405,
+   "tokens": 326396,
+   "unique_13grams": 284819
+  },
+  "rise_agi_prbench": {
+   "items": 31,
+   "tokens": 32928,
+   "unique_13grams": 27986
+  },
+  "scaleai_fortress_public": {
+   "items": 500,
+   "tokens": 192983,
+   "unique_13grams": 168480
+  },
+  "harborframework_terminal_bench_science": {
+   "items": 70,
+   "tokens": 95696,
+   "unique_13grams": 91006
+  },
+  "joschka_wmdp": {
+   "items": 4941,
+   "tokens": 418577,
+   "unique_13grams": 271216
+  },
+  "cais_wmdp": {
+   "items": 3668,
+   "tokens": 344636,
+   "unique_13grams": 271216
+  },
+  "futurehouse_lab_bench": {
+   "items": 1542,
+   "tokens": 221495,
+   "unique_13grams": 80560
+  },
+  "ikala_tmmluplus": {
+   "items": 21843,
+   "tokens": 356691,
+   "unique_13grams": 118435
+  },
+  "minimaxai_octocodingbench": {
+   "items": 72,
+   "tokens": 148018,
+   "unique_13grams": 140365
+  },
+  "minimaxai_vibe": {
+   "items": 200,
+   "tokens": 24158,
+   "unique_13grams": 21758
+  },
+  "tracelite_ai_tracetrial_bench": {
+   "items": 3515,
+   "tokens": 144655,
+   "unique_13grams": 50136
+  },
+  "salesforce_apigen_mt_5k": {
+   "items": 5000,
+   "tokens": 16892146,
+   "unique_13grams": 2545116
+  },
+  "futurema_dramabench": {
+   "items": 1703,
+   "tokens": 1574065,
+   "unique_13grams": 617960
+  },
+  "final_bench_metacognitive": {
+   "items": 100,
+   "tokens": 27735,
+   "unique_13grams": 26535
+  },
+  "yipenggao_3dcodebench": {
+   "items": 804,
+   "tokens": 249809,
+   "unique_13grams": 118420
+  }
+ },
+ "union_unique_13grams": 56104338
+}

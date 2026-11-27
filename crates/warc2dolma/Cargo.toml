@@ -1,0 +1,28 @@
+[package]
+name = "warc2dolma"
+version = "0.1.0"
+edition = "2024"
+description = "Common Crawl WARC -> Dolma documents (fastwarc + resiliparse glue)"
+
+[dependencies]
+fastwarc = "2.0.1"
+resiliparse = "2.0.1"
+encoding_rs = "0.8"
+rayon = "1"
+zstd = { version = "0.13", features = ["zstdmt"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+time = { version = "0.3", features = ["formatting"] }
+clap = { version = "4", features = ["derive"] }
+anyhow = "1"
+
+[dev-dependencies]
+dom_smoothie = "0.20"
+rs-trafilatura = "0.2.2"
+
+[workspace]
+
+[profile.release]
+opt-level = 3
+lto = "thin"

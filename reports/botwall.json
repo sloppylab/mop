@@ -1,0 +1,139 @@
+{
+ "regex_step_removed": 26,
+ "baseline_survivors": 2655,
+ "plus_survivors": 2646,
+ "extra": [
+  {
+   "url": "https://bgp.tools/captcha?rdt=%2Fprefix%2F194.190.76.0%2F23",
+   "len": 706,
+   "head100": "\nHang on, checking your connection\n\nTo help keep bgp.tools free to browse for the networks and peopl"
+  },
+  {
+   "url": "https://dojrzewamy.pl/temat/co-wybrac",
+   "len": 347,
+   "head100": "You are going to\n\n\nConfirm you're not a robot\n\nAutomatic verification in progress. It will only take"
+  },
+  {
+   "url": "https://bgp.tools/captcha?rdt=%2Fprefix%2F89.169.92.0%2F22",
+   "len": 706,
+   "head100": "\nHang on, checking your connection\n\nTo help keep bgp.tools free to browse for the networks and peopl"
+  },
+  {
+   "url": "https://for-cars.ru/parts/VAG/4K0927153AF",
+   "len": 725,
+   "head100": "🛡️ Access Restricted\n\nOur automated security system has temporarily restricted access to /parts/VAG/"
+  },
+  {
+   "url": "https://truck38.ru/parts/Beral/1909417800015608?d=11695896",
+   "len": 732,
+   "head100": "🛡️ Access Restricted\n\nOur automated security system has temporarily restricted access to /parts/Bera"
+  },
+  {
+   "url": "https://rpb.lbz-rlp.de/search?subject=https%3A%2F%2Fd-nb.info%2Fgnd%2F4493146-3",
+   "len": 598,
+   "head100": "Making sure you're not a bot!\n\n\nThis is a measure against bots and malicious requests similar to a C"
+  },
+  {
+   "url": "https://validate.perfdrive.com/?ssa=7b7bf503-5873-46d2-83c2-878d57bd9f15&ssb=82896362321&ssc=https%3A%2F%2Farchivogeneral.carm.es%2FarchivoGeneral%2Farg.detalle_documento%3FidDetalle%3D2160247%26pidses%3D622&ssi=551caed2-dplu-40f2-94f1-4248d5e0eb26&ssk=botmanager_support@radware.com&ssm=15137854697035832106137568661557&ssn=5e27dafa913e95f18109873c51c3bb74557bc1f910fb-e294-4b5f-981243&sso=ca3adb71-53d99fd95c4b8a8d377aa9519073f40dd328c35c7ea33f6e&ssp=55457908861793923300179394426920095&ssq=56525677246142008749172461824118983053415&ssr=MTguOTcuMTQuODc=&sst=CCBot/2.0%20(https://commoncrawl.org/faq/)&ssu=&ssv=&ssw=&ssx=eyJyZCI6ImNhcm0uZXMiLCJfX3V6bWYiOiI3ZjkwMDBjMWY5MTBmYi1lMjk0LTRiNWYtOWI3MS01M2Q5OWZkOTVjNGIxLTE3OTM5NzI0NjE5NzYwLTAwM2NlN2VlZGFhODI2MDQ3M2YxMCIsInV6bXgiOiI3ZmMwMDAyNWUwYzE5Yy04NGIwLTRlYmYtYmZjZi1iNmM0OTAwN2UwZWYxLTE3OTM5NzI0NjE5NzYwLTAwY2UwNTRmMWU1Yzc5MDM4ZmQxMCJ9",
+   "len": 384,
+   "head100": "We are sorry...\n\n...but your activity and behavior on this website made us think that you are a bot."
+  },
+  {
+   "url": "https://godbex.io/exchange-wemixwemix-ada3lerc20",
+   "len": 598,
+   "head100": "Making sure you're not a bot!\n\n\nThis is a measure against bots and malicious requests similar to a C"
+  },
+  {
+   "url": "https://andiv.ru/parts/EUROELEMENT/EE136700",
+   "len": 730,
+   "head100": "🛡️ Access Restricted\n\nOur automated security system has temporarily restricted access to /parts/EURO"
+  }
+ ],
+ "banlist_hits_also_removed_later_by_dclm": [
+  {
+   "url": "http://www.itnewsafrica.com/2013/07/south-africa-rectron-to-distribute-ricoh/david-kan-16-3/",
+   "len": 148,
+   "head100": "Checking Your Browser\n\nThis check is done automatically.\n\nOnce finished, you will be redirected to i"
+  },
+  {
+   "url": "https://awscl.play-cricket.com/website/websites/view_division?id=63246",
+   "len": 234,
+   "head100": "Checking your browser before accessing awscl.play-cricket.com\n\nThis process is automatic. Your brows"
+  },
+  {
+   "url": "https://brudirect.com/gate.php?next=%2Fpost%2FHi-Tea-Conjunction-with-the-Royal-Birthday",
+   "len": 154,
+   "head100": "Quick check\n\nWe ask this once every 24 hours to keep automated traffic away from the site.\n\nBrudirec"
+  },
+  {
+   "url": "https://butiksaba.pl/pl/p/Sukienka-Alice-kolor-pudrowy-w-czarne-kropeczki/596",
+   "len": 43,
+   "head100": "Zostałeś zablokowany\n\nYou have been blocked"
+  },
+  {
+   "url": "https://carshop.com/blog/its-a-gift",
+   "len": 122,
+   "head100": "Checking your browser before accessing carshop.com ...\nClick here if you are not automatically redir"
+  },
+  {
+   "url": "https://dekomotyw.pl/pl/p/Wiosenna-kompozycja-ogrodek-donica-z-kory-Leda-pastelowa/11531",
+   "len": 43,
+   "head100": "Zostałeś zablokowany\n\nYou have been blocked"
+  },
+  {
+   "url": "https://docs.volcengine.com/docs/vmp/listtagsforresources?lang=zh",
+   "len": 260,
+   "head100": "You need to enable JavaScript to run this app.\n文档中心\n托管 Prometheus\n\n托管 Prometheus\n\n请输入\n• 文档首页\n• 托管 Pr"
+  },
+  {
+   "url": "https://duriooplus.com/v/ZGiVAApdUX",
+   "len": 267,
+   "head100": "Durioo+\nAction required\n\nEnable JavaScript to continue\n\nJavaScript is disabled in this browser. Enab"
+  },
+  {
+   "url": "https://eventdance.com.pl/pl/c/ss20/153",
+   "len": 43,
+   "head100": "Zostałeś zablokowany\n\nYou have been blocked"
+  },
+  {
+   "url": "https://forum.expeditionportal.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fhot-winter-sports-gear-for-2014.97170%2F&sig=24c3fd0e089046ab3597e6b6e5e20d2dbb18ce23fe4f9b7b9d87ea263b015486&aud=forum.expeditionportal.com&aid=958074d63ef1921c4652be303fa9760b",
+   "len": 91,
+   "head100": "Checking your browser\n\nVerifying your connection. This should only take a moment.\n\nContinue"
+  },
+  {
+   "url": "https://ibnps.eu/strefa-pacjenta/",
+   "len": 51,
+   "head100": "Please wait while your request is being verified..."
+  },
+  {
+   "url": "https://mirillis.com/forum/ucp.php?mode=delete_cookies&sid=4c2b8ba5b538dccf7bb49d9f3b052897",
+   "len": 96,
+   "head100": "Security Check\n\nTo access the forum resources, please confirm that you are not an automated bot."
+  },
+  {
+   "url": "https://opencorporates.com/companies?company_type=International+Business+Corporation&q=SCENEGO+LIMITED",
+   "len": 129,
+   "head100": "Checking your browser before accessing opencorporates.com ...\nClick here if you are not automaticall"
+  },
+  {
+   "url": "https://rad-pol.sklep.pl/pl/p/Stylowe-Krzeslo-LE-M1851/4878",
+   "len": 43,
+   "head100": "Zostałeś zablokowany\n\nYou have been blocked"
+  },
+  {
+   "url": "https://store.nexternal.com/allens/mobile/palestine-1927-2-mils-cat-2-vf-p159394.aspx",
+   "len": 101,
+   "head100": "JavaScript is currently disabled on your mobile device. Please enable JavaScript and reload the page"
+  },
+  {
+   "url": "https://wiki.irises.org/TbKthruO/TbMoonMusic",
+   "len": 29,
+   "head100": "Making sure you're not a bot!"
+  },
+  {
+   "url": "https://www.cigarpass.com/community/members/22131/",
+   "len": 60,
+   "head100": "Cigar Forums | CigarPass.com\n\nVerify You Are Human\n\nBack\nTop"
+  }
+ ]
+}
