@@ -1,0 +1,26 @@
+# common
+.venv/
+.venv.*/
+__pycache__/
+*.pyc
+target/
+.DS_Store
+*.log
+secrets/
+.env
+# mop: data, models, vendored clones and build tools stay local
+data/
+bin/
+vendor/*/
+!vendor/patches/
+crates/*/.tools/
+classifiers/models/
+classifiers/v2/models/
+classifiers/v2/emb/
+classifiers/v2/data/
+classifiers/v2/work/
+decon/bff_input*/
+decon/documents/
+decon/smoke*/
+decon/*.bff
+reports/slice/
