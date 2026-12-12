@@ -1,0 +1,30 @@
+name: CI
+
+# The same gate as commands.check and commands.test in .rat/rat.toml, per crate under crates/.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Toolchain
+        run: rustup show active-toolchain || rustup toolchain install stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - name: Check
+        run: |
+          set -e; for m in crates/*/Cargo.toml; do [ -e "$m" ] || continue; cargo fmt --manifest-path "$m" --check; cargo clippy --manifest-path "$m" --release --all-targets -- -D warnings; done
+      - name: Test
+        run: |
+          set -e; for m in crates/*/Cargo.toml; do [ -e "$m" ] || continue; cargo test --manifest-path "$m" --release; done

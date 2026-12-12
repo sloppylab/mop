@@ -1,0 +1,20 @@
+# RAT project config: core defaults and every key are in the RAT core repo (data/defaults.toml, docs/RAT/config.md).
+# Level 0 (Shadow): RAT reads, triages, comments plans and opens draft PRs; it never merges.
+
+[project]
+name = "mop"
+repo = "sloppylab/mop"
+stack = ["rust"]     # each crate under crates/ is its own Cargo package (no root workspace); data and vendored clones are git-ignored
+level = 0
+delivery = "none"    # crates are published by hand; RAT never deploys or publishes
+
+[commands]
+# One loop over every crate that has a manifest; a checkout without crates passes vacuously.
+check = "set -e; for m in crates/*/Cargo.toml; do [ -e \"$m\" ] || continue; cargo fmt --manifest-path \"$m\" --check; cargo clippy --manifest-path \"$m\" --release --all-targets -- -D warnings; done"
+test = "set -e; for m in crates/*/Cargo.toml; do [ -e \"$m\" ] || continue; cargo test --manifest-path \"$m\" --release; done"
+
+[prompts]
+rules_dir = "docs/rules"
+
+# [observability]
+# loki_push is set in the host's site config, never here: this repo is public.
