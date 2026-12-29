@@ -84,11 +84,23 @@ impl Head {
 
 /// Load `w` (384) and `b` (1) from an sklearn-exported .npz.
 pub fn load_head(path: &Path) -> Result<Head> {
-    let mut z = npyz::npz::NpzArchive::open(path).with_context(|| format!("open {}", path.display()))?;
-    let w: Vec<f32> = z.by_name("w")?.ok_or_else(|| anyhow!("no w in {}", path.display()))?.into_vec()?;
-    let b: Vec<f32> = z.by_name("b")?.ok_or_else(|| anyhow!("no b in {}", path.display()))?.into_vec()?;
+    let mut z =
+        npyz::npz::NpzArchive::open(path).with_context(|| format!("open {}", path.display()))?;
+    let w: Vec<f32> = z
+        .by_name("w")?
+        .ok_or_else(|| anyhow!("no w in {}", path.display()))?
+        .into_vec()?;
+    let b: Vec<f32> = z
+        .by_name("b")?
+        .ok_or_else(|| anyhow!("no b in {}", path.display()))?
+        .into_vec()?;
     if w.len() != DIM || b.len() != 1 {
-        bail!("bad head shapes in {}: w={} b={}", path.display(), w.len(), b.len());
+        bail!(
+            "bad head shapes in {}: w={} b={}",
+            path.display(),
+            w.len(),
+            b.len()
+        );
     }
     Ok(Head { w, b: b[0] })
 }
@@ -121,17 +133,26 @@ pub struct AttrRow {
     pub attributes: Attrs,
 }
 
-fn build_session(env: &ort::environment::Environment, cfg: &Config) -> std::result::Result<Session, String> {
+fn build_session(
+    env: &ort::environment::Environment,
+    cfg: &Config,
+) -> std::result::Result<Session, String> {
     let e = |x: &dyn std::fmt::Display| x.to_string();
     let mut b = Session::builder(env).map_err(|x| e(&x))?;
-    b = b.with_optimization_level(GraphOptimizationLevel::All).map_err(|x| e(&x))?;
+    b = b
+        .with_optimization_level(GraphOptimizationLevel::All)
+        .map_err(|x| e(&x))?;
     b = b.with_intra_threads(cfg.intra_threads).map_err(|x| e(&x))?;
     if !cfg.coreml {
-        b = b.with_execution_providers([ort::ep::CPU::default().build()]).map_err(|x| e(&x))?;
+        b = b
+            .with_execution_providers([ort::ep::CPU::default().build()])
+            .map_err(|x| e(&x))?;
     }
     #[cfg(feature = "coreml")]
     if cfg.coreml {
-        b = b.with_execution_providers([ort::ep::CoreML::default().build()]).map_err(|x| e(&x))?;
+        b = b
+            .with_execution_providers([ort::ep::CoreML::default().build()])
+            .map_err(|x| e(&x))?;
     }
     #[cfg(not(feature = "coreml"))]
     if cfg.coreml {
@@ -159,14 +180,21 @@ pub struct Stats {
 
 impl Embedder {
     pub fn new(cfg: &Config) -> Result<Self> {
-        let mut tok = Tokenizer::from_file(&cfg.tokenizer).map_err(|e| anyhow!("tokenizer: {e}"))?;
-        tok.with_truncation(Some(tokenizers::TruncationParams { max_length: cfg.max_len, ..Default::default() }))
-            .map_err(|e| anyhow!("{e}"))?;
+        let mut tok =
+            Tokenizer::from_file(&cfg.tokenizer).map_err(|e| anyhow!("tokenizer: {e}"))?;
+        tok.with_truncation(Some(tokenizers::TruncationParams {
+            max_length: cfg.max_len,
+            ..Default::default()
+        }))
+        .map_err(|e| anyhow!("{e}"))?;
         tok.with_padding(None); // we pad ourselves to the batch max, like embed.py
         let workers = cfg.workers.max(1);
         static ENV: std::sync::OnceLock<ort::environment::Environment> = std::sync::OnceLock::new();
         if ENV.get().is_none() {
-            let e = ort::environment::init().with_name("embtag").build().map_err(|e| anyhow!("{e}"))?;
+            let e = ort::environment::init()
+                .with_name("embtag")
+                .build()
+                .map_err(|e| anyhow!("{e}"))?;
             let _ = ENV.set(e);
         }
         let env = ENV.get().unwrap().clone();
@@ -177,8 +205,17 @@ impl Embedder {
             needs_tti = s.inputs().iter().any(|i| i.name() == "token_type_ids");
             sessions.push(Mutex::new(s));
         }
-        let pool = rayon::ThreadPoolBuilder::new().num_threads(workers).build()?;
-        Ok(Embedder { _env: env, tok, sessions, pool, needs_tti, cfg: cfg.clone() })
+        let pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(workers)
+            .build()?;
+        Ok(Embedder {
+            _env: env,
+            tok,
+            sessions,
+            pool,
+            needs_tti,
+            cfg: cfg.clone(),
+        })
     }
 
     /// Embed texts; result[i] corresponds to texts[i] regardless of internal length sorting / threading.
@@ -189,7 +226,10 @@ impl Embedder {
                 .par_iter()
                 .map(|t| {
                     let p = format!("{}{}", self.cfg.prefix, prep(t, self.cfg.max_chars));
-                    self.tok.encode_fast(p.as_str(), true).map(|e| e.get_ids().to_vec()).map_err(|e| anyhow!("{e}"))
+                    self.tok
+                        .encode_fast(p.as_str(), true)
+                        .map(|e| e.get_ids().to_vec())
+                        .map_err(|e| anyhow!("{e}"))
                 })
                 .collect::<Result<Vec<_>>>()
         })?;
@@ -219,7 +259,10 @@ impl Embedder {
                         "attention_mask" => Tensor::from_array(([b, l], am.clone()))?,
                     };
                     if self.needs_tti {
-                        inputs.push(("token_type_ids".into(), Tensor::from_array(([b, l], vec![0i64; b * l]))?.into()));
+                        inputs.push((
+                            "token_type_ids".into(),
+                            Tensor::from_array(([b, l], vec![0i64; b * l]))?.into(),
+                        ));
                     }
                     let out = sess.run(inputs)?;
                     let (shape, data) = out[0].try_extract_tensor::<f32>()?;
@@ -253,7 +296,10 @@ struct DocIn {
 pub fn open_lines(p: &Path) -> Result<Box<dyn BufRead>> {
     let f = std::fs::File::open(p).with_context(|| format!("open {}", p.display()))?;
     if p.extension().map(|e| e == "zst").unwrap_or(false) {
-        Ok(Box::new(BufReader::with_capacity(1 << 20, zstd::stream::read::Decoder::new(f)?)))
+        Ok(Box::new(BufReader::with_capacity(
+            1 << 20,
+            zstd::stream::read::Decoder::new(f)?,
+        )))
     } else {
         Ok(Box::new(BufReader::new(f)))
     }
@@ -263,7 +309,11 @@ pub fn open_lines(p: &Path) -> Result<Box<dyn BufRead>> {
 pub fn collect_inputs(inputs: &[PathBuf]) -> Result<Vec<PathBuf>> {
     fn walk(p: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
         if p.is_dir() {
-            let mut v: Vec<_> = std::fs::read_dir(p)?.collect::<std::io::Result<Vec<_>>>()?.into_iter().map(|e| e.path()).collect();
+            let mut v: Vec<_> = std::fs::read_dir(p)?
+                .collect::<std::io::Result<Vec<_>>>()?
+                .into_iter()
+                .map(|e| e.path())
+                .collect();
             v.sort();
             for c in v {
                 walk(&c, out)?;
@@ -284,7 +334,14 @@ pub fn collect_inputs(inputs: &[PathBuf]) -> Result<Vec<PathBuf>> {
 }
 
 /// Process one documents file -> attribute file. Returns number of docs written.
-pub fn tag_file(emb: &Embedder, heads: &Heads, input: &Path, output: &Path, max_docs: Option<usize>, st: &mut Stats) -> Result<usize> {
+pub fn tag_file(
+    emb: &Embedder,
+    heads: &Heads,
+    input: &Path,
+    output: &Path,
+    max_docs: Option<usize>,
+    st: &mut Stats,
+) -> Result<usize> {
     if let Some(d) = output.parent() {
         std::fs::create_dir_all(d)?;
     }
@@ -302,7 +359,11 @@ pub fn tag_file(emb: &Embedder, heads: &Heads, input: &Path, output: &Path, max_
         for (d, e) in buf.drain(..).zip(es) {
             let row = AttrRow {
                 id: d.id,
-                attributes: Attrs { e5_edu: heads.edu.score(&e), e5_llm_likely: heads.llm.score(&e), e5_boilerplate: heads.boil.score(&e) },
+                attributes: Attrs {
+                    e5_edu: heads.edu.score(&e),
+                    e5_llm_likely: heads.llm.score(&e),
+                    e5_boilerplate: heads.boil.score(&e),
+                },
             };
             serde_json::to_writer(&mut *enc, &row)?;
             enc.write_all(b"\n")?;
@@ -317,7 +378,10 @@ pub fn tag_file(emb: &Embedder, heads: &Heads, input: &Path, output: &Path, max_
         if max_docs.map(|m| n >= m).unwrap_or(false) {
             break;
         }
-        buf.push(serde_json::from_str(&line).with_context(|| format!("bad json line {} in {}", n, input.display()))?);
+        buf.push(
+            serde_json::from_str(&line)
+                .with_context(|| format!("bad json line {} in {}", n, input.display()))?,
+        );
         n += 1;
         if buf.len() >= emb.cfg.chunk {
             flush(&mut buf, &mut enc, st)?;
@@ -401,10 +465,25 @@ mod tests {
         let mut st = Stats::default();
         let n = tag_file(&emb, &heads, &input, &out, None, &mut st).unwrap();
         assert_eq!(n, 5);
-        let rows: Vec<AttrRow> = open_lines(&out).unwrap().lines().map(|l| serde_json::from_str(&l.unwrap()).unwrap()).collect();
-        let ins: Vec<String> = open_lines(&input).unwrap().lines().map(|l| serde_json::from_str::<serde_json::Value>(&l.unwrap()).unwrap()["id"].as_str().unwrap().to_string()).collect();
+        let rows: Vec<AttrRow> = open_lines(&out)
+            .unwrap()
+            .lines()
+            .map(|l| serde_json::from_str(&l.unwrap()).unwrap())
+            .collect();
+        let ins: Vec<String> = open_lines(&input)
+            .unwrap()
+            .lines()
+            .map(|l| {
+                serde_json::from_str::<serde_json::Value>(&l.unwrap()).unwrap()["id"]
+                    .as_str()
+                    .unwrap()
+                    .to_string()
+            })
+            .collect();
         assert_eq!(rows.iter().map(|r| r.id.clone()).collect::<Vec<_>>(), ins); // input order preserved
-        assert!(rows.iter().all(|r| r.attributes.e5_llm_likely.is_finite() && r.attributes.e5_edu.abs() < 10.0));
+        assert!(rows
+            .iter()
+            .all(|r| r.attributes.e5_llm_likely.is_finite() && r.attributes.e5_edu.abs() < 10.0));
         // deterministic across worker/thread layout when batches are the same
         let mut c2 = c.clone();
         c2.workers = 2;
@@ -412,7 +491,11 @@ mod tests {
         let emb2 = Embedder::new(&c2).unwrap();
         let out2 = dir.path().join("o2/docs5.jsonl.zst");
         tag_file(&emb2, &heads, &input, &out2, None, &mut Stats::default()).unwrap();
-        let rows2: Vec<AttrRow> = open_lines(&out2).unwrap().lines().map(|l| serde_json::from_str(&l.unwrap()).unwrap()).collect();
+        let rows2: Vec<AttrRow> = open_lines(&out2)
+            .unwrap()
+            .lines()
+            .map(|l| serde_json::from_str(&l.unwrap()).unwrap())
+            .collect();
         for (a, b) in rows.iter().zip(&rows2) {
             assert!((a.attributes.e5_llm_likely - b.attributes.e5_llm_likely).abs() < 1e-4);
         }

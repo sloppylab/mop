@@ -46,7 +46,10 @@ pub fn expand_inputs(inputs: &[PathBuf]) -> Result<Vec<PathBuf>> {
 pub fn open_lines(path: &Path) -> Result<Box<dyn BufRead + Send>> {
     let f = File::open(path).with_context(|| format!("open {}", path.display()))?;
     if path.to_string_lossy().ends_with(".zst") {
-        Ok(Box::new(BufReader::with_capacity(1 << 20, zstd::Decoder::new(f)?)))
+        Ok(Box::new(BufReader::with_capacity(
+            1 << 20,
+            zstd::Decoder::new(f)?,
+        )))
     } else {
         Ok(Box::new(BufReader::with_capacity(1 << 20, f)))
     }

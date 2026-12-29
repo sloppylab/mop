@@ -63,7 +63,16 @@ fn main() -> Result<()> {
     let t0 = std::time::Instant::now();
     let mut st = Stats::default();
     for f in &files {
-        let o = a.out.join("attributes/embtag").join(f.file_name().unwrap().to_str().unwrap().trim_end_matches(".jsonl.zst").trim_end_matches(".jsonl").to_string() + ".jsonl.zst");
+        let o = a.out.join("attributes/embtag").join(
+            f.file_name()
+                .unwrap()
+                .to_str()
+                .unwrap()
+                .trim_end_matches(".jsonl.zst")
+                .trim_end_matches(".jsonl")
+                .to_string()
+                + ".jsonl.zst",
+        );
         let n = tag_file(&emb, &heads, f, &o, a.max_docs, &mut st)?;
         eprintln!("{} -> {} ({n} docs)", f.display(), o.display());
     }

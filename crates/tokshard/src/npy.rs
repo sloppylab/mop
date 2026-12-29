@@ -41,8 +41,14 @@ pub fn parse_header(buf: &[u8]) -> Result<(Dtype, u64, usize)> {
     } else {
         bail!("unsupported npy dtype in header: {s}")
     };
-    let i = s.find("'shape': (").ok_or_else(|| anyhow::anyhow!("no shape"))? + "'shape': (".len();
-    let j = s[i..].find(',').ok_or_else(|| anyhow::anyhow!("bad shape"))? + i;
+    let i = s
+        .find("'shape': (")
+        .ok_or_else(|| anyhow::anyhow!("no shape"))?
+        + "'shape': (".len();
+    let j = s[i..]
+        .find(',')
+        .ok_or_else(|| anyhow::anyhow!("bad shape"))?
+        + i;
     let n: u64 = s[i..j].trim().parse()?;
     Ok((dtype, n, 10 + hl))
 }

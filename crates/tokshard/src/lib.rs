@@ -47,7 +47,11 @@ impl Dtype {
     }
     /// uint16 iff every id (< vocab) fits in 16 bits.
     pub fn auto(vocab_size: usize) -> Dtype {
-        if vocab_size <= 65536 { Dtype::U16 } else { Dtype::U32 }
+        if vocab_size <= 65536 {
+            Dtype::U16
+        } else {
+            Dtype::U32
+        }
     }
 }
 

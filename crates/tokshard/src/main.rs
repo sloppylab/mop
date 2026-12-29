@@ -9,7 +9,10 @@ use tokshard::verify::{load_manifest, verify, VerifyOpts};
 use tokshard::Dtype;
 
 #[derive(Parser)]
-#[command(name = "tokshard", about = "Dolma documents -> token shards (.npy / zstd-seekable)")]
+#[command(
+    name = "tokshard",
+    about = "Dolma documents -> token shards (.npy / zstd-seekable)"
+)]
 struct Cli {
     #[command(subcommand)]
     cmd: Cmd,
@@ -100,7 +103,23 @@ enum Cmd {
 
 fn main() -> Result<()> {
     match Cli::parse().cmd {
-        Cmd::Encode { inputs, tokenizer, out, encoder, eos_id, eos_token, no_eos, shard_tokens, keep_ids, threads, compress, frame_tokens, zstd_level, dtype, max_docs } => {
+        Cmd::Encode {
+            inputs,
+            tokenizer,
+            out,
+            encoder,
+            eos_id,
+            eos_token,
+            no_eos,
+            shard_tokens,
+            keep_ids,
+            threads,
+            compress,
+            frame_tokens,
+            zstd_level,
+            dtype,
+            max_docs,
+        } => {
             let mut c = EncodeConfig::new(inputs, tokenizer, out.clone());
             c.encoder = encoder;
             c.eos = if no_eos {
@@ -148,8 +167,19 @@ fn main() -> Result<()> {
             );
             println!("{}", out.join("manifest.json").display());
         }
-        Cmd::Verify { dir, tokenizer, input, sample } => {
-            let r = verify(&VerifyOpts { dir, tokenizer, inputs: input, sample, encoder: None })?;
+        Cmd::Verify {
+            dir,
+            tokenizer,
+            input,
+            sample,
+        } => {
+            let r = verify(&VerifyOpts {
+                dir,
+                tokenizer,
+                inputs: input,
+                sample,
+                encoder: None,
+            })?;
             println!("shards checked: {}", r.shards_checked);
             println!(
                 "docs sampled: {}  round-trip ok: {}  missing: {}  mismatches: {}",
@@ -166,9 +196,19 @@ fn main() -> Result<()> {
             }
             println!("OK");
         }
-        Cmd::Cat { dir, shard, start, len, text, raw } => {
+        Cmd::Cat {
+            dir,
+            shard,
+            start,
+            len,
+            text,
+            raw,
+        } => {
             let m = load_manifest(&dir)?;
-            let s = m.shards.get(shard).ok_or_else(|| anyhow::anyhow!("no shard {shard}"))?;
+            let s = m
+                .shards
+                .get(shard)
+                .ok_or_else(|| anyhow::anyhow!("no shard {shard}"))?;
             let mut r = ShardReader::open(&dir.join(&s.name), Some(m.dtype))?;
             let len = len.min(r.n_tokens.saturating_sub(start) as usize);
             let ids = r.read_range(start, len)?;
@@ -184,10 +224,21 @@ fn main() -> Result<()> {
                 let e = tokshard::enc::make_encoder(&m.encoder, &PathBuf::from(&m.tokenizer_file))?;
                 println!("{}", e.decode(&ids)?);
             } else {
-                println!("{}", ids.iter().map(|t| t.to_string()).collect::<Vec<_>>().join(" "));
+                println!(
+                    "{}",
+                    ids.iter()
+                        .map(|t| t.to_string())
+                        .collect::<Vec<_>>()
+                        .join(" ")
+                );
             }
         }
-        Cmd::BenchRead { dir, shard, reads, len } => {
+        Cmd::BenchRead {
+            dir,
+            shard,
+            reads,
+            len,
+        } => {
             let m = load_manifest(&dir)?;
             let s = &m.shards[shard];
             let mut r = ShardReader::open(&dir.join(&s.name), Some(m.dtype))?;

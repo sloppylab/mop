@@ -17,7 +17,8 @@ pub struct HfEncoder {
 
 impl HfEncoder {
     pub fn from_file(path: &Path) -> Result<Self> {
-        let mut tok = Tokenizer::from_file(path).map_err(|e| anyhow!("load {}: {e}", path.display()))?;
+        let mut tok =
+            Tokenizer::from_file(path).map_err(|e| anyhow!("load {}: {e}", path.display()))?;
         tok.with_truncation(None).map_err(|e| anyhow!("{e}"))?;
         tok.with_padding(None);
         Ok(Self { tok })
@@ -29,7 +30,10 @@ impl TokEncoder for HfEncoder {
         "tokenizers"
     }
     fn encode(&self, text: &str) -> Result<Vec<u32>> {
-        let e = self.tok.encode_fast(text, false).map_err(|e| anyhow!("{e}"))?;
+        let e = self
+            .tok
+            .encode_fast(text, false)
+            .map_err(|e| anyhow!("{e}"))?;
         Ok(e.get_ids().to_vec())
     }
     fn decode(&self, ids: &[u32]) -> Result<String> {
@@ -50,13 +54,20 @@ pub fn make_encoder(kind: &str, tokenizer_json: &Path) -> Result<Box<dyn TokEnco
         #[cfg(feature = "bpe-rs")]
         "bpe" => Ok(Box::new(bpe_alt::BpeEncoder::from_hf_json(tokenizer_json)?)),
         #[cfg(not(feature = "bpe-rs"))]
-        "bpe" => Err(anyhow!("built without the `bpe-rs` feature (cargo build --features bpe-rs)")),
+        "bpe" => Err(anyhow!(
+            "built without the `bpe-rs` feature (cargo build --features bpe-rs)"
+        )),
         other => Err(anyhow!("unknown encoder {other}")),
     }
 }
 
-pub const EOS_CANDIDATES: &[&str] =
-    &["<|endoftext|>", "<｜end▁of▁sentence｜>", "<|end_of_text|>", "</s>", "<|im_end|>"];
+pub const EOS_CANDIDATES: &[&str] = &[
+    "<|endoftext|>",
+    "<｜end▁of▁sentence｜>",
+    "<|end_of_text|>",
+    "</s>",
+    "<|im_end|>",
+];
 
 #[cfg(feature = "bpe-rs")]
 pub mod bpe_alt;

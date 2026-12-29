@@ -1,6 +1,6 @@
 //! Encoding detection, DOM annotation (code fences, math) and resiliparse main-content extraction.
 use encoding_rs::Encoding;
-use resiliparse::extract::html2text::{extract_plain_text, ExtractOptions, Formatting};
+use resiliparse::extract::html2text::{ExtractOptions, Formatting, extract_plain_text};
 use resiliparse::parse::encoding::{detect_encoding, html_meta_label, map_encoding_to_html5};
 use resiliparse::parse::html::dom::node::ElementNode;
 use resiliparse::parse::html::dom::traits::*;
@@ -23,7 +23,8 @@ pub fn decode_html(bytes: &[u8], http_charset: Option<&str>) -> (String, &'stati
             .map(str::to_string);
     }
     let label = label.or_else(|| {
-        detect_encoding(bytes, 131072).and_then(|l| map_encoding_to_html5(&l, false).map(str::to_string))
+        detect_encoding(bytes, 131072)
+            .and_then(|l| map_encoding_to_html5(&l, false).map(str::to_string))
     });
     let enc = label
         .as_deref()
@@ -34,9 +35,16 @@ pub fn decode_html(bytes: &[u8], http_charset: Option<&str>) -> (String, &'stati
 }
 
 fn code_lang(pre: &ElementNode) -> String {
-    for el in pre.query_selector_all("code").map(|l| l.values()).unwrap_or_default() {
+    for el in pre
+        .query_selector_all("code")
+        .map(|l| l.values())
+        .unwrap_or_default()
+    {
         for c in el.class_name().unwrap_or_default().split_whitespace() {
-            if let Some(l) = c.strip_prefix("language-").or_else(|| c.strip_prefix("lang-")) {
+            if let Some(l) = c
+                .strip_prefix("language-")
+                .or_else(|| c.strip_prefix("lang-"))
+            {
                 return l.to_string();
             }
         }
@@ -47,7 +55,11 @@ fn code_lang(pre: &ElementNode) -> String {
 /// Wrap a TeX string in $..$ / $$..$$ delimiters.
 fn wrap_tex(t: &str, display: bool) -> String {
     let t = t.trim();
-    let t = t.strip_prefix("{\\displaystyle").and_then(|x| x.strip_suffix('}')).map(str::trim).unwrap_or(t);
+    let t = t
+        .strip_prefix("{\\displaystyle")
+        .and_then(|x| x.strip_suffix('}'))
+        .map(str::trim)
+        .unwrap_or(t);
     if t.is_empty() {
         String::new()
     } else if display {
@@ -73,7 +85,10 @@ fn math_source(el: &ElementNode) -> Option<String> {
                 return Some(t);
             }
         }
-        return m.text_content().map(|t| t.split_whitespace().collect::<Vec<_>>().join(" ")).filter(|t| !t.is_empty());
+        return m
+            .text_content()
+            .map(|t| t.split_whitespace().collect::<Vec<_>>().join(" "))
+            .filter(|t| !t.is_empty());
     }
     None
 }
@@ -85,20 +100,38 @@ fn annotate(tree: &HtmlTree) {
     let new_text = |s: &str| doc.create_text_node(s).ok();
 
     // Math wrappers first (rendered duplicates: KaTeX, MathJax v3, Wikipedia mwe-math).
-    for sel in [".katex-display", ".katex", "mjx-container", ".mwe-math-element", "math"] {
-        let Ok(list) = body.query_selector_all(sel) else { continue };
+    for sel in [
+        ".katex-display",
+        ".katex",
+        "mjx-container",
+        ".mwe-math-element",
+        "math",
+    ] {
+        let Ok(list) = body.query_selector_all(sel) else {
+            continue;
+        };
         for el in list.values() {
             if el.parent_node().is_none() {
                 continue;
             }
             let display = el.attribute("display").as_deref() == Some("block")
                 || el.class_name().unwrap_or_default().contains("display")
-                || el.attribute("class").unwrap_or_default().contains("mwe-math-element") && {
-                    // block-level wikipedia math
-                    el.query_selector(".mwe-math-mathml-display").ok().flatten().is_some()
-                };
+                || el
+                    .attribute("class")
+                    .unwrap_or_default()
+                    .contains("mwe-math-element")
+                    && {
+                        // block-level wikipedia math
+                        el.query_selector(".mwe-math-mathml-display")
+                            .ok()
+                            .flatten()
+                            .is_some()
+                    };
             let src = math_source(&el).or_else(|| {
-                el.query_selector("img[alt]").ok().flatten().and_then(|i| i.attribute("alt"))
+                el.query_selector("img[alt]")
+                    .ok()
+                    .flatten()
+                    .and_then(|i| i.attribute("alt"))
             });
             if let Some(src) = src {
                 let w = wrap_tex(&src, display);
@@ -120,7 +153,9 @@ fn annotate(tree: &HtmlTree) {
             }
         }
     }
-    if let Ok(list) = body.query_selector_all(".MathJax_Preview, .MathJax, .MathJax_Display, .MathJax_SVG, .MathJax_CHTML") {
+    if let Ok(list) = body.query_selector_all(
+        ".MathJax_Preview, .MathJax, .MathJax_Display, .MathJax_SVG, .MathJax_CHTML",
+    ) {
         for el in list.values() {
             if el.parent_node().is_some() {
                 el.remove();
@@ -169,7 +204,11 @@ pub fn tidy(s: &str) -> String {
         if t.starts_with("```") || t.starts_with("~~~") {
             in_fence = !in_fence;
         }
-        let l = if in_fence { line.trim_end() } else { line.trim() };
+        let l = if in_fence {
+            line.trim_end()
+        } else {
+            line.trim()
+        };
         if l.is_empty() && !in_fence {
             blanks += 1;
             continue;
@@ -197,14 +236,21 @@ pub fn extract_text(bytes: &[u8], http_charset: Option<&str>) -> Extracted {
         }
         Err(_) => String::new(),
     };
-    Extracted { text: tidy(&text), encoding }
+    Extracted {
+        text: tidy(&text),
+        encoding,
+    }
 }
 
 /// (lang, score, rank). score = 1 - rank/1200 (resiliparse rank is a distance, not a probability).
 pub fn detect_lang(text: &str) -> (String, f32, u32) {
     let sample: String = text.chars().take(4000).collect();
     match detect_fast(&sample, 1200, 1, None).first() {
-        Some(m) => (m.language.to_string(), (1.0 - m.rank as f32 / 1200.0).clamp(0.0, 1.0), m.rank),
+        Some(m) => (
+            m.language.to_string(),
+            (1.0 - m.rank as f32 / 1200.0).clamp(0.0, 1.0),
+            m.rank,
+        ),
         None => ("und".to_string(), 0.0, u32::MAX),
     }
 }

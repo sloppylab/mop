@@ -5,7 +5,9 @@ use tokshard::verify::{verify, VerifyOpts};
 use tokshard::Dtype;
 
 fn vendor(name: &str) -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../vendor/tokenizers").join(name)
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../vendor/tokenizers")
+        .join(name)
 }
 
 /// Deterministic pseudo-text with unicode, whitespace and code-like lines; ~`n` docs in 3 jsonl.zst files.
@@ -15,7 +17,24 @@ fn make_input(dir: &Path, n: usize) {
 
 fn make_input_opt(dir: &Path, n: usize, special_literal: bool) {
     std::fs::create_dir_all(dir.join("documents")).unwrap();
-    let words = ["fn", "let", "mut", "hello", "world", "tokenizer", "caf\u{e9}", "\u{4e16}\u{754c}", "\u{1F600}", "    ", "\n", "<|endoftext|>", "x_1", "::", "{}", "\t"];
+    let words = [
+        "fn",
+        "let",
+        "mut",
+        "hello",
+        "world",
+        "tokenizer",
+        "caf\u{e9}",
+        "\u{4e16}\u{754c}",
+        "\u{1F600}",
+        "    ",
+        "\n",
+        "<|endoftext|>",
+        "x_1",
+        "::",
+        "{}",
+        "\t",
+    ];
     let mut x = 12345u64;
     let mut rnd = move || {
         x ^= x << 13;
@@ -31,16 +50,27 @@ fn make_input_opt(dir: &Path, n: usize, special_literal: bool) {
             let mut t = String::new();
             for _ in 0..len {
                 let w = words[(rnd() % words.len() as u64) as usize];
-                t.push_str(if !special_literal && w.starts_with("<|") { "<|x|>" } else { w });
+                t.push_str(if !special_literal && w.starts_with("<|") {
+                    "<|x|>"
+                } else {
+                    w
+                });
                 if rnd() % 3 == 0 {
                     t.push(' ');
                 }
             }
             let src = ["code", "web", "math"][i % 3];
-            s.push_str(&serde_json::json!({"id": format!("doc{i:05}"), "text": t, "source": src}).to_string());
+            s.push_str(
+                &serde_json::json!({"id": format!("doc{i:05}"), "text": t, "source": src})
+                    .to_string(),
+            );
             s.push('\n');
         }
-        std::fs::write(dir.join(format!("documents/part-{f}.jsonl.zst")), zstd::encode_all(s.as_bytes(), 3).unwrap()).unwrap();
+        std::fs::write(
+            dir.join(format!("documents/part-{f}.jsonl.zst")),
+            zstd::encode_all(s.as_bytes(), 3).unwrap(),
+        )
+        .unwrap();
     }
 }
 
@@ -62,7 +92,10 @@ fn have(tok: &str) -> bool {
 fn uint16_and_uint32_paths() {
     let td = tempfile::tempdir().unwrap();
     make_input(td.path(), 300);
-    for (tok, dt, vocab) in [("gpt2_tokenizer.json", Dtype::U16, 50257usize), ("deepseek_v3_tokenizer.json", Dtype::U32, 128815)] {
+    for (tok, dt, vocab) in [
+        ("gpt2_tokenizer.json", Dtype::U16, 50257usize),
+        ("deepseek_v3_tokenizer.json", Dtype::U32, 128815),
+    ] {
         if !have(tok) {
             continue;
         }
@@ -88,7 +121,14 @@ fn uint16_and_uint32_paths() {
         for (_, o, l, _) in idx {
             assert_eq!(all[(o + l - 1) as usize], m.eos_id.unwrap());
         }
-        let rep = verify(&VerifyOpts { dir: out, tokenizer: None, inputs: vec![], sample: 100, encoder: None }).unwrap();
+        let rep = verify(&VerifyOpts {
+            dir: out,
+            tokenizer: None,
+            inputs: vec![],
+            sample: 100,
+            encoder: None,
+        })
+        .unwrap();
         assert!(rep.ok(), "{:?}", rep);
         assert_eq!(rep.roundtrip_ok, 100);
     }
@@ -107,7 +147,11 @@ fn deterministic_across_thread_counts() {
         let mut c = cfg(td.path(), &out, "gpt2_tokenizer.json");
         c.threads = th;
         let (m, _) = encode(&c).unwrap();
-        let idx: Vec<_> = m.shards.iter().map(|s| (s.sha256.clone(), s.idx_sha256.clone(), s.n_tokens)).collect();
+        let idx: Vec<_> = m
+            .shards
+            .iter()
+            .map(|s| (s.sha256.clone(), s.idx_sha256.clone(), s.n_tokens))
+            .collect();
         sigs.push(idx);
     }
     assert_eq!(sigs[0], sigs[1]);
@@ -121,7 +165,12 @@ fn deterministic_across_thread_counts() {
         c.compress = true;
         c.frame_tokens = 1024;
         let (m, _) = encode(&c).unwrap();
-        zs.push(m.shards.iter().map(|s| s.sha256.clone()).collect::<Vec<_>>());
+        zs.push(
+            m.shards
+                .iter()
+                .map(|s| s.sha256.clone())
+                .collect::<Vec<_>>(),
+        );
     }
     assert_eq!(zs[0], zs[1]);
 }
@@ -142,14 +191,27 @@ fn compressed_random_read_matches_plain() {
         assert_eq!(mp.shards.len(), mz.shards.len());
         let mut x = 99u64;
         for (sp, sz) in mp.shards.iter().zip(&mz.shards) {
-            assert_eq!(sp.raw_sha256, sz.raw_sha256, "raw payload must be identical");
+            assert_eq!(
+                sp.raw_sha256, sz.raw_sha256,
+                "raw payload must be identical"
+            );
             assert!(sz.name.ends_with(".tok.zst"));
             let mut rp = ShardReader::open(&td.path().join("plain").join(&sp.name), None).unwrap();
-            let mut rz = ShardReader::open(&td.path().join("zst").join(&sz.name), Some(mz.dtype)).unwrap();
+            let mut rz =
+                ShardReader::open(&td.path().join("zst").join(&sz.name), Some(mz.dtype)).unwrap();
             assert_eq!(rp.n_tokens, rz.n_tokens);
             let n = rp.n_tokens;
             // boundaries, frame edges, random ranges (incl. spanning many frames), then backwards seeks
-            let mut cases: Vec<(u64, usize)> = vec![(0, 1), (0, n as usize), (n - 1, 1), (n / 2, (n / 2) as usize), (999, 2), (1000, 1000), (1999, 1002), (n - 5, 5)];
+            let mut cases: Vec<(u64, usize)> = vec![
+                (0, 1),
+                (0, n as usize),
+                (n - 1, 1),
+                (n / 2, (n / 2) as usize),
+                (999, 2),
+                (1000, 1000),
+                (1999, 1002),
+                (n - 5, 5),
+            ];
             for _ in 0..200 {
                 x ^= x << 13;
                 x ^= x >> 7;
@@ -159,11 +221,22 @@ fn compressed_random_read_matches_plain() {
                 cases.push((s, l));
             }
             for (s, l) in cases.into_iter().filter(|&(s, l)| s + l as u64 <= n) {
-                assert_eq!(rp.read_range(s, l).unwrap(), rz.read_range(s, l).unwrap(), "range {s}+{l}");
+                assert_eq!(
+                    rp.read_range(s, l).unwrap(),
+                    rz.read_range(s, l).unwrap(),
+                    "range {s}+{l}"
+                );
             }
             assert!(rz.read_range(n, 1).is_err());
         }
-        let rep = verify(&VerifyOpts { dir: td.path().join("zst"), tokenizer: None, inputs: vec![], sample: 50, encoder: None }).unwrap();
+        let rep = verify(&VerifyOpts {
+            dir: td.path().join("zst"),
+            tokenizer: None,
+            inputs: vec![],
+            sample: 50,
+            encoder: None,
+        })
+        .unwrap();
         assert!(rep.ok(), "{:?}", rep);
     }
 }
@@ -176,7 +249,10 @@ fn verify_detects_corruption_and_keep_ids() {
     let td = tempfile::tempdir().unwrap();
     make_input(td.path(), 120);
     let mut c = cfg(td.path(), &td.path().join("out"), "gpt2_tokenizer.json");
-    let keep: String = (0..120).filter(|i| i % 2 == 0).map(|i| format!("doc{i:05}\n")).collect();
+    let keep: String = (0..120)
+        .filter(|i| i % 2 == 0)
+        .map(|i| format!("doc{i:05}\n"))
+        .collect();
     std::fs::write(td.path().join("keep.txt"), keep).unwrap();
     c.keep_ids = Some(td.path().join("keep.txt"));
     let (m, _) = encode(&c).unwrap();
@@ -186,7 +262,14 @@ fn verify_detects_corruption_and_keep_ids() {
     let k = b.len() - 10;
     b[k] ^= 0xff;
     std::fs::write(&p, b).unwrap();
-    let rep = verify(&VerifyOpts { dir: td.path().join("out"), tokenizer: None, inputs: vec![], sample: 10, encoder: None }).unwrap();
+    let rep = verify(&VerifyOpts {
+        dir: td.path().join("out"),
+        tokenizer: None,
+        inputs: vec![],
+        sample: 10,
+        encoder: None,
+    })
+    .unwrap();
     assert!(!rep.ok());
     assert!(rep.errors.iter().any(|e| e.contains("sha256 mismatch")));
 }

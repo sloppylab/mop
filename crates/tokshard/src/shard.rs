@@ -39,7 +39,11 @@ pub struct Finished {
 }
 
 pub fn shard_file_name(i: usize, compress: bool) -> String {
-    if compress { format!("shard_{i:05}.tok.zst") } else { format!("shard_{i:05}.npy") }
+    if compress {
+        format!("shard_{i:05}.tok.zst")
+    } else {
+        format!("shard_{i:05}.npy")
+    }
 }
 
 impl ShardWriter {
@@ -47,7 +51,9 @@ impl ShardWriter {
         let f = File::create(path).with_context(|| format!("create {}", path.display()))?;
         let mut bw = BufWriter::with_capacity(1 << 20, f);
         let sink = if o.compress {
-            let fs = zeekstd::FrameSizePolicy::Uncompressed(o.frame_tokens as u32 * o.dtype.width() as u32);
+            let fs = zeekstd::FrameSizePolicy::Uncompressed(
+                o.frame_tokens as u32 * o.dtype.width() as u32,
+            );
             let enc = zeekstd::EncodeOptions::new()
                 .frame_size_policy(fs)
                 .compression_level(o.zstd_level)
@@ -57,7 +63,14 @@ impl ShardWriter {
             bw.write_all(&npy::header(o.dtype, 0))?; // placeholder, rewritten in finish()
             Sink::Plain(bw)
         };
-        Ok(Self { path: path.to_path_buf(), opts_dtype: o.dtype, sink: Some(sink), raw_hash: Sha256::new(), n_tokens: 0, buf: Vec::new() })
+        Ok(Self {
+            path: path.to_path_buf(),
+            opts_dtype: o.dtype,
+            sink: Some(sink),
+            raw_hash: Sha256::new(),
+            n_tokens: 0,
+            buf: Vec::new(),
+        })
     }
 
     pub fn push(&mut self, ids: &[u32]) -> Result<()> {
@@ -102,7 +115,12 @@ impl ShardWriter {
         let file_bytes = std::fs::metadata(&self.path)?.len();
         let sha256 = sha256_file(&self.path)?;
         let raw_sha256 = crate::hex(&self.raw_hash.finalize());
-        Ok(Finished { n_tokens: self.n_tokens, sha256, raw_sha256, file_bytes })
+        Ok(Finished {
+            n_tokens: self.n_tokens,
+            sha256,
+            raw_sha256,
+            file_bytes,
+        })
     }
 }
 
@@ -132,13 +150,24 @@ impl ShardReader {
             if total % dtype.width() as u64 != 0 {
                 bail!("compressed size {total} not a multiple of dtype width");
             }
-            Ok(Self { n_tokens: total / dtype.width() as u64, dtype, src: Src::Zst(Box::new(dec)) })
+            Ok(Self {
+                n_tokens: total / dtype.width() as u64,
+                dtype,
+                src: Src::Zst(Box::new(dec)),
+            })
         } else {
             let f = File::open(path)?;
             let mut h = [0u8; npy::HEADER_LEN];
             f.read_exact_at(&mut h, 0)?;
             let (dtype, n, off) = npy::parse_header(&h)?;
-            Ok(Self { src: Src::Plain { f, data_off: off as u64 }, dtype, n_tokens: n })
+            Ok(Self {
+                src: Src::Plain {
+                    f,
+                    data_off: off as u64,
+                },
+                dtype,
+                n_tokens: n,
+            })
         }
     }
 
@@ -151,7 +180,9 @@ impl ShardReader {
         let mut bytes = vec![0u8; len * w];
         if len > 0 {
             match &mut self.src {
-                Src::Plain { f, data_off } => f.read_exact_at(&mut bytes, *data_off + start * w as u64)?,
+                Src::Plain { f, data_off } => {
+                    f.read_exact_at(&mut bytes, *data_off + start * w as u64)?
+                }
                 Src::Zst(d) => {
                     d.set_offset(start * w as u64)?;
                     d.set_offset_limit((start + len as u64) * w as u64)?;
@@ -160,8 +191,14 @@ impl ShardReader {
             }
         }
         Ok(match self.dtype {
-            Dtype::U16 => bytes.chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]]) as u32).collect(),
-            Dtype::U32 => bytes.chunks_exact(4).map(|c| u32::from_le_bytes([c[0], c[1], c[2], c[3]])).collect(),
+            Dtype::U16 => bytes
+                .chunks_exact(2)
+                .map(|c| u16::from_le_bytes([c[0], c[1]]) as u32)
+                .collect(),
+            Dtype::U32 => bytes
+                .chunks_exact(4)
+                .map(|c| u32::from_le_bytes([c[0], c[1], c[2], c[3]]))
+                .collect(),
         })
     }
 }
