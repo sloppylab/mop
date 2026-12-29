@@ -83,7 +83,10 @@ pub fn resolve_eos(e: &dyn TokEncoder, eos: &Eos) -> Result<Option<u32>> {
     Ok(match eos {
         Eos::None => None,
         Eos::Id(i) => Some(*i),
-        Eos::Token(t) => Some(e.token_to_id(t).ok_or_else(|| anyhow!("eos token {t:?} not in tokenizer"))?),
+        Eos::Token(t) => Some(
+            e.token_to_id(t)
+                .ok_or_else(|| anyhow!("eos token {t:?} not in tokenizer"))?,
+        ),
         Eos::Auto => {
             let found = EOS_CANDIDATES.iter().find_map(|t| e.token_to_id(t));
             Some(found.ok_or_else(|| anyhow!("no EOS token found among {EOS_CANDIDATES:?}; pass --eos-id/--eos-token/--no-eos"))?)
@@ -126,8 +129,14 @@ pub fn encode(cfg: &EncodeConfig) -> Result<(Manifest, EncodeStats)> {
         ),
         None => None,
     };
-    let threads = if cfg.threads == 0 { rayon::current_num_threads() } else { cfg.threads };
-    let pool = rayon::ThreadPoolBuilder::new().num_threads(threads).build()?;
+    let threads = if cfg.threads == 0 {
+        rayon::current_num_threads()
+    } else {
+        cfg.threads
+    };
+    let pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(threads)
+        .build()?;
 
     // reader thread: bounded queue of doc batches (<= 2048 docs or ~16 MB text)
     let (tx, rx) = sync_channel::<Result<Vec<Doc>>>(4);
@@ -177,7 +186,12 @@ pub fn encode(cfg: &EncodeConfig) -> Result<(Manifest, EncodeStats)> {
         }
     });
 
-    let wopts = WriterOpts { dtype, compress: cfg.compress, frame_tokens: cfg.frame_tokens, zstd_level: cfg.zstd_level };
+    let wopts = WriterOpts {
+        dtype,
+        compress: cfg.compress,
+        frame_tokens: cfg.frame_tokens,
+        zstd_level: cfg.zstd_level,
+    };
     let mut shards: Vec<ShardInfo> = Vec::new();
     let mut per_source: BTreeMap<String, SourceStat> = BTreeMap::new();
     let (mut total_tokens, mut total_docs, mut text_bytes) = (0u64, 0u64, 0u64);
@@ -207,7 +221,12 @@ pub fn encode(cfg: &EncodeConfig) -> Result<(Manifest, EncodeStats)> {
     for batch in rx {
         let batch = batch?;
         let t0 = Instant::now();
-        let toks: Vec<Vec<u32>> = pool.install(|| batch.par_iter().map(|d| enc.encode(&d.text)).collect::<Result<Vec<_>>>())?;
+        let toks: Vec<Vec<u32>> = pool.install(|| {
+            batch
+                .par_iter()
+                .map(|d| enc.encode(&d.text))
+                .collect::<Result<Vec<_>>>()
+        })?;
         tok_secs += t0.elapsed().as_secs_f64();
         for (d, mut ids) in batch.iter().zip(toks) {
             if let Some(e) = eos {
@@ -219,11 +238,23 @@ pub fn encode(cfg: &EncodeConfig) -> Result<(Manifest, EncodeStats)> {
                 let idx_name = format!("shard_{i:05}.idx.jsonl");
                 let w = ShardWriter::create(&cfg.out.join(&name), &wopts)?;
                 let idx = BufWriter::new(std::fs::File::create(cfg.out.join(&idx_name))?);
-                cur = Some(CurShard { w, idx, idx_name, name, n_docs: 0 });
+                cur = Some(CurShard {
+                    w,
+                    idx,
+                    idx_name,
+                    name,
+                    n_docs: 0,
+                });
             }
             let c = cur.as_mut().unwrap();
             let src = d.source.as_deref().unwrap_or("unknown");
-            let line = IdxLine { id: &d.id, offset: c.w.n_tokens, length: ids.len() as u64, source: src, bytes: d.text.len() as u64 };
+            let line = IdxLine {
+                id: &d.id,
+                offset: c.w.n_tokens,
+                length: ids.len() as u64,
+                source: src,
+                bytes: d.text.len() as u64,
+            };
             serde_json::to_writer(&mut c.idx, &line)?;
             c.idx.write_all(b"\n")?;
             c.w.push(&ids)?;
@@ -240,14 +271,18 @@ pub fn encode(cfg: &EncodeConfig) -> Result<(Manifest, EncodeStats)> {
             }
         }
     }
-    reader.join().map_err(|_| anyhow!("reader thread panicked"))?;
+    reader
+        .join()
+        .map_err(|_| anyhow!("reader thread panicked"))?;
     if let Some(c) = cur.take() {
         finish(c, &mut shards)?;
     }
 
     let m = Manifest {
         format_version: 1,
-        tokenizer_file: std::fs::canonicalize(&cfg.tokenizer)?.to_string_lossy().into(),
+        tokenizer_file: std::fs::canonicalize(&cfg.tokenizer)?
+            .to_string_lossy()
+            .into(),
         tokenizer_sha256: sha256_file(&cfg.tokenizer)?,
         vocab_size: vocab,
         dtype,
@@ -261,10 +296,28 @@ pub fn encode(cfg: &EncodeConfig) -> Result<(Manifest, EncodeStats)> {
         total_docs,
         total_text_bytes: text_bytes,
         per_source,
-        inputs: files.iter().map(|p| std::fs::canonicalize(p).unwrap_or(p.clone()).to_string_lossy().into()).collect(),
+        inputs: files
+            .iter()
+            .map(|p| {
+                std::fs::canonicalize(p)
+                    .unwrap_or(p.clone())
+                    .to_string_lossy()
+                    .into()
+            })
+            .collect(),
         shards,
     };
-    std::fs::write(cfg.out.join("manifest.json"), serde_json::to_vec_pretty(&m)?)?;
-    let stats = EncodeStats { total_tokens, total_docs, text_bytes, tokenize_secs: tok_secs, wall_secs: t_wall.elapsed().as_secs_f64(), threads };
+    std::fs::write(
+        cfg.out.join("manifest.json"),
+        serde_json::to_vec_pretty(&m)?,
+    )?;
+    let stats = EncodeStats {
+        total_tokens,
+        total_docs,
+        text_bytes,
+        tokenize_secs: tok_secs,
+        wall_secs: t_wall.elapsed().as_secs_f64(),
+        threads,
+    };
     Ok((m, stats))
 }

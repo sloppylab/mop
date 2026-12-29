@@ -1,7 +1,7 @@
 use anyhow::Result;
 use clap::Parser;
 use std::path::PathBuf;
-use warc2dolma::pipeline::{process_file, Config};
+use warc2dolma::pipeline::{Config, process_file};
 
 /// Convert Common Crawl WARC files to Dolma documents (documents/<name>.jsonl.zst + stats JSON).
 #[derive(Parser)]
@@ -26,14 +26,26 @@ struct Args {
 fn main() -> Result<()> {
     let a = Args::parse();
     if let Some(n) = a.threads {
-        rayon::ThreadPoolBuilder::new().num_threads(n).build_global()?;
+        rayon::ThreadPoolBuilder::new()
+            .num_threads(n)
+            .build_global()?;
     }
-    let cfg = Config { min_chars: a.min_chars, ..Default::default() };
+    let cfg = Config {
+        min_chars: a.min_chars,
+        ..Default::default()
+    };
     for p in &a.inputs {
         let s = process_file(p, &a.out, &a.stats, &cfg)?;
         eprintln!(
             "{}: seen={} html200={} extracted={} empty={} {:.1}s {:.1} MB/s(gz) {:.0} docs/s",
-            s.warc_file, s.records_seen, s.html_200, s.extracted, s.empty, s.wall_secs, s.mb_per_s_warc_gz, s.docs_per_s
+            s.warc_file,
+            s.records_seen,
+            s.html_200,
+            s.extracted,
+            s.empty,
+            s.wall_secs,
+            s.mb_per_s_warc_gz,
+            s.docs_per_s
         );
     }
     Ok(())

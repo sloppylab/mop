@@ -23,7 +23,13 @@ pub struct Config {
 }
 impl Default for Config {
     fn default() -> Self {
-        Self { min_chars: 20, max_html_bytes: 4 << 20, batch_records: 256, batch_bytes: 32 << 20, zstd_level: 3 }
+        Self {
+            min_chars: 20,
+            max_html_bytes: 4 << 20,
+            batch_records: 256,
+            batch_bytes: 32 << 20,
+            zstd_level: 3,
+        }
     }
 }
 
@@ -73,7 +79,15 @@ fn stem(p: &Path) -> String {
 }
 
 pub fn doc_id(record_id: &str) -> String {
-    format!("{:032x}", xxhash_rust::xxh3::xxh3_128(record_id.trim().trim_matches(|c| c == '<' || c == '>').as_bytes()))
+    format!(
+        "{:032x}",
+        xxhash_rust::xxh3::xxh3_128(
+            record_id
+                .trim()
+                .trim_matches(|c| c == '<' || c == '>')
+                .as_bytes()
+        )
+    )
 }
 
 /// Build a Dolma document from one job; None if empty/short.
@@ -108,17 +122,26 @@ pub fn process_file(input: &Path, out_dir: &Path, stats_dir: &Path, cfg: &Config
     let out_path = out_dir.join(format!("{name}.jsonl.zst"));
     let tmp_path = out_dir.join(format!("{name}.jsonl.zst.tmp"));
     let added = time::OffsetDateTime::now_utc().format(&Rfc3339)?;
-    let mut st = Stats { warc_file: warc_file.clone(), threads: rayon::current_num_threads(), ..Default::default() };
+    let mut st = Stats {
+        warc_file: warc_file.clone(),
+        threads: rayon::current_num_threads(),
+        ..Default::default()
+    };
     st.warc_gz_bytes_in = std::fs::metadata(input)?.len();
 
     let (tx, rx) = sync_channel::<Vec<Job>>(2);
     let in_path: PathBuf = input.to_path_buf();
-    let (batch_records, batch_bytes, max_html) = (cfg.batch_records, cfg.batch_bytes, cfg.max_html_bytes);
+    let (batch_records, batch_bytes, max_html) =
+        (cfg.batch_records, cfg.batch_bytes, cfg.max_html_bytes);
     // Reader thread owns the (non-Send) WARC iterator; returns counters when done.
     let reader = std::thread::spawn(move || -> Result<(u64, u64, u64, u64, u64)> {
-        let f = BufReader::with_capacity(1 << 20, File::open(&in_path).with_context(|| format!("open {in_path:?}"))?);
+        let f = BufReader::with_capacity(
+            1 << 20,
+            File::open(&in_path).with_context(|| format!("open {in_path:?}"))?,
+        );
         let it = ArchiveIterator::new(f);
-        let (mut seen, mut resp, mut non200, mut nonhtml, mut errs) = (0u64, 0u64, 0u64, 0u64, 0u64);
+        let (mut seen, mut resp, mut non200, mut nonhtml, mut errs) =
+            (0u64, 0u64, 0u64, 0u64, 0u64);
         let (mut batch, mut bytes) = (Vec::<Job>::new(), 0usize);
         for rec in it {
             seen += 1;
@@ -127,7 +150,12 @@ pub fn process_file(input: &Path, out_dir: &Path, stats_dir: &Path, cfg: &Config
                 Err(e) => {
                     // Truncated/corrupt tail (e.g. partial download): keep everything read so far.
                     errs += 1;
-                    eprintln!("warn: {:?}: stream error after {} records ({}); stopping, keeping complete records", in_path, seen - 1, e);
+                    eprintln!(
+                        "warn: {:?}: stream error after {} records ({}); stopping, keeping complete records",
+                        in_path,
+                        seen - 1,
+                        e
+                    );
                     break;
                 }
             };
@@ -140,7 +168,10 @@ pub fn process_file(input: &Path, out_dir: &Path, stats_dir: &Path, cfg: &Config
                 non200 += 1;
                 continue;
             }
-            let ct = r.http_content_type().unwrap_or_default().to_ascii_lowercase();
+            let ct = r
+                .http_content_type()
+                .unwrap_or_default()
+                .to_ascii_lowercase();
             if !(ct == "text/html" || ct == "application/xhtml+xml") {
                 nonhtml += 1;
                 continue;
@@ -155,9 +186,17 @@ pub fn process_file(input: &Path, out_dir: &Path, stats_dir: &Path, cfg: &Config
                 continue;
             }
             let job = Job {
-                url: r.headers().get("WARC-Target-URI").map(|s| s.to_string()).unwrap_or_default(),
+                url: r
+                    .headers()
+                    .get("WARC-Target-URI")
+                    .map(|s| s.to_string())
+                    .unwrap_or_default(),
                 record_id: r.record_id().map(|s| s.to_string()).unwrap_or_default(),
-                date: r.headers().get("WARC-Date").map(|s| s.to_string()).unwrap_or_default(),
+                date: r
+                    .headers()
+                    .get("WARC-Date")
+                    .map(|s| s.to_string())
+                    .unwrap_or_default(),
                 content_type: ct,
                 charset: r.http_charset().map(|s| s.to_string()),
                 html,
@@ -201,7 +240,9 @@ pub fn process_file(input: &Path, out_dir: &Path, stats_dir: &Path, cfg: &Config
                     let text = v["text"].as_str().unwrap_or("");
                     st.text_bytes_out += text.len() as u64;
                     st.approx_words_out += text.split_whitespace().count() as u64;
-                    *st.per_lang.entry(v["metadata"]["lang"].as_str().unwrap_or("und").to_string()).or_default() += 1;
+                    *st.per_lang
+                        .entry(v["metadata"]["lang"].as_str().unwrap_or("und").to_string())
+                        .or_default() += 1;
                     enc.write_all(line.as_bytes())?;
                     enc.write_all(b"\n")?;
                 }
@@ -212,7 +253,9 @@ pub fn process_file(input: &Path, out_dir: &Path, stats_dir: &Path, cfg: &Config
     let mut w = enc.finish()?;
     w.flush()?;
     drop(w);
-    let (seen, resp, non200, nonhtml, errs) = reader.join().map_err(|_| anyhow::anyhow!("reader panicked"))??;
+    let (seen, resp, non200, nonhtml, errs) = reader
+        .join()
+        .map_err(|_| anyhow::anyhow!("reader panicked"))??;
     st.records_seen = seen;
     st.response_records = resp;
     st.http_non_200 = non200;
@@ -226,6 +269,9 @@ pub fn process_file(input: &Path, out_dir: &Path, stats_dir: &Path, cfg: &Config
     st.docs_per_s = st.extracted as f64 / st.wall_secs;
     // ~4 bytes/token rule of thumb for mixed web text
     st.approx_tokens_out = st.text_bytes_out / 4;
-    std::fs::write(stats_dir.join(format!("warc2dolma_{name}.json")), serde_json::to_string_pretty(&st)?)?;
+    std::fs::write(
+        stats_dir.join(format!("warc2dolma_{name}.json")),
+        serde_json::to_string_pretty(&st)?,
+    )?;
     Ok(st)
 }
