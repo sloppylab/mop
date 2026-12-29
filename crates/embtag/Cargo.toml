@@ -13,15 +13,14 @@ coreml = ["ort/coreml"]
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 rayon = "1"
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 tokenizers = { version = "0.23", default-features = false, features = ["onig"] }
 zstd = "0.13"
 npyz = { version = "0.9", features = ["npz"] }
 # api-22+ makes ort install an automatic EP selection policy (MaxEfficiency) that picks CoreML and is ~5x slower and
 # numerically different; stay below api-22.
 ort = { version = "2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "download-binaries", "tls-native", "copy-dylibs", "api-21"] }
-ndarray = "0.16"
 
 [dev-dependencies]
 tempfile = "3"
